@@ -10,9 +10,9 @@ Nurungji is a little cat who naps on your Windows desktop and wakes up for break
 
 ## Challenge a friend
 
-Nurungji chases one firefly at a time. Wait for the gold ring, then tap the firefly. You can also click it or focus the playing field and press Space or Enter. Each firefly gives you one chance. Switching tabs ends the round, and you can retry the same course.
+Follow the firefly as it darts across the field. Tap or click the firefly or the gold ring just as they meet. With the field focused, you can press Space or Enter at the same moment. You get two swats per firefly. An early swat or a miss uses one. Catch at the wide gold ring and you can use a spare swat on the light trail at the second ring for a bonus. Let the first ring pass untouched and the narrow amber ring is worth more. It also gives you a chance to recover from an earlier miss. Switching tabs ends the round.
 
-After the fifth firefly, send your score link to a friend. They'll get the same positions and timing, even if they play in another language. Whoever catches more wins. If you're tied, the shorter total reaction time across successful catches wins. Matching times are a draw. The course and editable score travel in the link, so you can play without an account.
+After the fifth firefly, send your score link to a friend. They get the same flight paths and timing, even in another language. Whoever catches more wins. With equal catches, the higher score from timing and consecutive catches wins. Equal scores and catches are a draw. Older links open the original reaction-time game, and replies from those rounds use its rules too. The course and editable score travel in the link.
 
 For a quieter visit, send a nap letter. Your friend can wake Nurungji, try a quiz or a firefly hunt, then stretch with the cat. [Send a nap letter](https://nurungji-midnight.sean53.chatgpt.site/guest?lang=en)
 

@@ -52,6 +52,8 @@ SOURCE_FILES = (
     "dist/duel.html",
     "dist/duel.css",
     "dist/duel.js",
+    "dist/duel-classic.js",
+    "dist/duel-sound.js",
     "dist/art/duel-card.jpg",
     "tests/test_duel.cjs",
     "dist/desktop.html",

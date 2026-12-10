@@ -46,7 +46,8 @@ class Element extends EventTarget {
     this.document = document;
     this.dataset = {};
     this.attributes = {};
-    this.style = { setProperty(key, value) { this[key] = value; } };
+    this.style = { setProperty(key, value) { this[key] = String(value); },
+                   removeProperty(key) { delete this[key]; } };
     this.children = [];
     this.textContent = '';
     this.hidden = false;
@@ -59,11 +60,14 @@ class Element extends EventTarget {
   replaceChildren(...nodes) { this.children = nodes; this.textContent = nodes.map(n => n.textContent).join(''); }
   append(...nodes) { this.children.push(...nodes); }
   getContext() { return null; }
+  getBoundingClientRect() {
+    return { x: 0, y: 0, left: 0, top: 0, width: 640, height: 360, right: 640, bottom: 360 };
+  }
   contains(node) { return node === this || this.children.includes(node); }
   click() { if (!this.disabled) this.dispatchEvent(new Event('click', { cancelable: true })); }
 }
 
-function visit(hash = '', entropy = 0x759132af, language = 'ko') {
+function visit(hash = '', entropy = 0x759132af, language = 'ko', reduceMotion = false) {
   const html = fs.readFileSync(path.join(dist, 'duel.html'), 'utf8');
   assert.match(html, /<script\b[^>]*\bsrc=["'][^"']*duel\.js["']/);
   const clock = new Clock(), document = new EventTarget(), window = new EventTarget();
@@ -93,11 +97,13 @@ function visit(hash = '', entropy = 0x759132af, language = 'ko') {
     navigator: { clipboard: { writeText: async text => { copies.push(text); } } },
     requestAnimationFrame: fn => clock.after(fn, 16), cancelAnimationFrame: clock.cancel,
     setTimeout: clock.after, clearTimeout: clock.cancel, console,
-    matchMedia: () => Object.assign(new EventTarget(), { matches: false }),
+    matchMedia: query => Object.assign(new EventTarget(), { matches: reduceMotion && query.includes('reduced-motion') }),
   };
   Object.assign(window, browser);
-  vm.runInNewContext(fs.readFileSync(path.join(dist, 'duel.js'), 'utf8'),
-    { window, ...browser }, { filename: 'dist/duel.js' });
+  const context = vm.createContext({ window, ...browser });
+  for (const [, script] of html.matchAll(/<script\b[^>]*\bsrc=["'](duel(?:-classic)?\.js)["']/g)) {
+    vm.runInContext(fs.readFileSync(path.join(dist, script), 'utf8'), context, { filename: 'dist/' + script });
+  }
   const id = key => ids.get('duel-' + key);
   function key(target, keyName, modifiers = {}) {
     const event = new Event('keydown', { cancelable: true, bubbles: true });
@@ -154,20 +160,24 @@ async function copiedInvite(page) {
   assert.ok(page.copies.length, 'The copy action wrote a challenge invitation');
   const link = new URL(page.copies.at(-1));
   assert.equal(link.protocol, 'https:');
-  assert.match(link.hash, /^#duel=1\.\d+\.\d+\.\d+$/);
-  const [version, seed, hits, ms] = link.hash.slice('#duel='.length).split('.').map(Number);
-  return { hash: link.hash, version, seed, hits, ms };
+  assert.match(link.hash, /^#duel=[12]\.\d+\.\d+\.\d+$/);
+  const [version, seed, hits, value] = link.hash.slice('#duel='.length).split('.').map(Number);
+  return { hash: link.hash, version, seed, hits, ...(version === 1 ? { ms: value } : { points: value }) };
 }
 
-test('fresh invite and reply reproduce all five cues; matching replies tie', async () => {
-  const host = visit();
+test('a classic invite and reply reproduce their original five cues and reaction scores', async () => {
+  const host = visit('#duel=1.4294967295.5.175');
   assert.equal(host.state(), 'idle');
   assert.equal(host.document.activeElement, host.document.body);
   host.clock.advance(60000);
   assert.equal(host.state(), 'idle');
   const timings = [100, 300, 50, 120, 200];
   const cues = play(host, timings);
-  assert.ok(cues.every(c => c.left && c.top && c.wait > 0));
+  // Recorded from the originally published v1 controller (f2550d9), before chase mode.
+  assert.deepEqual(cues.map(c => [c.sinceStart, c.left, c.top]), [
+    [2306, '28%', '50%'], [6255, '75%', '43%'], [9967, '48%', '26%'],
+    [13956, '76%', '28%'], [17365, '67%', '40%'],
+  ]);
   assert.ok(new Set(cues.map(c => [c.left, c.top].join(','))).size > 1, 'Five targets do not all occupy the same location');
   const invite = await copiedInvite(host);
   assert.equal(invite.hits, 5);
@@ -233,16 +243,17 @@ test('Escape, hide and late callbacks cannot finish an abandoned duel', () => {
 });
 
 test('malformed or out-of-range invitation data leaves a playable new duel', async () => {
-  for (const hash of ['#duel=2.7.3.125', '#duel=1.4294967296.0.0', '#duel=1.7.6.0',
+  for (const hash of ['#duel=9.7.3.125', '#duel=2.7.0.51', '#duel=2.7.1.200', '#duel=1.4294967296.0.0', '#duel=1.7.6.0',
                       '#duel=1.7.0.10', '#duel=1.7.1.1001', '#duel=1.invalid.1.21']) {
     const page = visit(hash);
     assert.equal(page.state(), 'idle');
-    assert.match(page.id('status').textContent, /링크를 읽을 수 없어/);
+    assert.match(page.id('status').textContent, /읽을 수 없어/);
     assert.equal(page.clock.tasks.size, 0);
-    play(page, ['miss', 'miss', 'miss', 'miss', 'miss']);
+    page.id('start').click();
+    assert.equal(page.state(), 'chase');
+    page.clock.until(() => page.state() === 'result', 35000);
     const record = await copiedInvite(page);
-    assert.equal(record.hits, 0);
-    assert.equal(record.ms, 0);
+    assert.deepEqual([record.version, record.hits, record.points], [2, 0, 0]);
     assert.notEqual(record.seed, 7, 'Invalid opponent data did not start a fresh challenge');
   }
 });
@@ -281,4 +292,151 @@ test('the same invitation compares scores in English and Japanese', async () => 
     assert.equal(page.id('headline').textContent, title);
     assert.equal((await copiedInvite(page)).hash, hash);
   }
+});
+
+function position(page, name) {
+  const style = page.id(name).style;
+  return [parseFloat(style.left), parseFloat(style.top)];
+}
+
+function swat(page, input) {
+  const field = page.id('field');
+  if (input === 'keyboard') {
+    field.focus();
+    page.key(field, ' ');
+    return;
+  }
+  const [x, y] = input === 'outside' ? [0, 0] : position(page, 'gate');
+  const bounds = field.getBoundingClientRect();
+  field.dispatchEvent(Object.assign(new Event('pointerdown', { cancelable: true }), {
+    clientX: bounds.left + bounds.width * x / 100,
+    clientY: bounds.top + bounds.height * y / 100,
+    button: 0, isPrimary: true, pointerType: input === 'touch' ? 'touch' : 'mouse',
+  }));
+}
+
+// Choose a crossing using its rendered center, as a player would. A reply can replay the exact
+// same input instants, independent of its language, input device, or reduced-motion setting.
+async function chase(page, strategies, input = 'keyboard', replayTimes) {
+  page.id('start').click();
+  assert.equal(page.id('field').dataset.rules, 'chase');
+  const started = page.clock.now, actions = [], positions = new Set();
+  let previous = '', round = 0, used = new Set(), crossings = [];
+  while (page.state() !== 'result' && page.clock.now - started < 35000) {
+    const state = page.state(), field = page.id('field'), crossing = field.dataset.window;
+    if (previous === 'between' && state === 'chase') { round++; used = new Set(); }
+    previous = state;
+    if (state === 'chase' || state === 'open') {
+      const fly = position(page, 'target'), gate = position(page, 'gate');
+      assert.ok(fly.every(v => v >= 0 && v <= 100), 'Firefly left the playable field');
+      if (round === 0) positions.add(fly.join(','));
+      const now = page.clock.now - started;
+      const marker = round + ':' + crossing;
+      if (state === 'open' && !crossings.includes(marker)) crossings.push(marker);
+      const centered = Math.hypot(fly[0] - gate[0], fly[1] - gate[1]) <= 1.3;
+      const desired = strategies[round]?.includes(crossing);
+      if (state === 'open' && desired && !used.has(crossing) &&
+          (replayTimes ? replayTimes[actions.length] === now : centered)) {
+        swat(page, input);
+        used.add(crossing);
+        actions.push(now);
+      }
+    }
+    page.clock.advance(16);
+  }
+  assert.equal(page.state(), 'result');
+  return { record: await copiedInvite(page), actions, positions, crossings };
+}
+
+test('new challenges share a v2 course with the same score on a reduced-motion keyboard replay', async () => {
+  const strategies = Array.from({ length: 5 }, () => ['first', 'bonus']);
+  const host = visit('', 42);
+  assert.equal(host.state(), 'idle');
+  assert.equal(host.document.activeElement, host.document.body);
+  const first = await chase(host, strategies, 'touch');
+  assert.deepEqual([first.record.version, first.record.seed, first.record.hits], [2, 42, 5]);
+  assert.ok(first.positions.size > 20, 'Firefly should move between crossings');
+  assert.equal(first.actions.length, 10, 'Both possible swats were exercised');
+  const reply = visit(first.record.hash, 92, 'en', true);
+  const next = await chase(reply, strategies, 'keyboard', first.actions);
+  assert.deepEqual(next.actions, first.actions);
+  assert.equal(next.record.hash, first.record.hash);
+  assert.match(reply.id('headline').textContent, /tie/i);
+});
+
+test('saving a swat for the risky crossing scores more, and a missed fly resets the combo', async () => {
+  const hash = '#duel=2.42.0.0';
+  const risky = Array.from({ length: 5 }, () => ['risk']);
+  const result = await chase(visit(hash), risky);
+  const banked = await chase(visit(hash), Array.from({ length: 5 }, () => ['first', 'bonus']));
+  assert.equal(result.record.hits, 5);
+  assert.ok(result.record.points > banked.record.points);
+  assert.ok(result.record.points <= 600);
+  const single = [];
+  for (let i = 0; i < 5; i++) {
+    const one = await chase(visit(hash), risky.map((actions, j) => i === j ? actions : []));
+    assert.equal(one.record.hits, 1);
+    single.push(one.record.points);
+  }
+  assert.equal(result.record.points - single.reduce((a, b) => a + b, 0), 100, 'Five catches earn chain bonuses of 0, 10, 20, 30 and 40');
+  const spaced = await chase(visit(hash), [risky[0], [], risky[2], [], risky[4]]);
+  assert.equal(spaced.record.hits, 3);
+  assert.equal(spaced.record.points, single[0] + single[2] + single[4], 'A missed fly breaks the chain');
+});
+
+test('off-target swats consume one chance, and recovery can still catch the same fly', async () => {
+  const page = visit('#duel=2.42.0.0');
+  page.id('start').click();
+  page.clock.until(() => page.state() === 'open');
+  swat(page, 'outside');
+  assert.equal(page.id('field').dataset.feedback, 'miss');
+  swat(page, 'outside'); // A tap immediately followed by another event cannot spend both chances.
+  page.clock.until(() => page.state() === 'open' && page.id('field').dataset.window === 'rescue');
+  swat(page, 'touch');
+  assert.equal(page.id('field').dataset.feedback, 'caught');
+  page.clock.until(() => page.state() === 'result', 30000);
+  const record = await copiedInvite(page);
+  assert.equal(record.hits, 1);
+  assert.ok(record.points > 0 && record.points <= 70);
+});
+
+test('chase cancellation releases input and old animation frames cannot change a replay', () => {
+  const page = visit();
+  const field = page.id('field'), other = new Element(page.document);
+  page.id('start').click();
+  page.clock.until(() => page.state() === 'open');
+  const queued = [...page.clock.tasks.values()].map(task => task.fn);
+  assert.ok(queued.length);
+  other.focus();
+  assert.equal(page.key(other, ' ').defaultPrevented, false);
+  assert.equal(page.key(field, ' ', { ctrlKey: true }).defaultPrevented, false);
+  page.key(other, 'Escape');
+  assert.equal(page.state(), 'cancelled');
+  assert.equal(page.clock.tasks.size, 0);
+  assert.equal(page.document.activeElement, other);
+  page.id('start').click();
+  const pending = page.clock.tasks.size;
+  for (const callback of queued) callback(page.clock.now);
+  assert.equal(page.clock.tasks.size, pending);
+  assert.equal(page.state(), 'chase');
+  page.document.hidden = true;
+  page.document.dispatchEvent(new Event('visibilitychange'));
+  page.clock.advance(30000);
+  assert.equal(page.state(), 'cancelled');
+  assert.equal(page.clock.tasks.size, 0);
+  assert.equal(page.id('share').hidden, true);
+});
+
+test('reduced motion signals scoring precision without requiring the fly to move', () => {
+  const page = visit('#duel=2.42.0.0', 42, 'en', true);
+  page.id('start').click();
+  assert.match(page.id('copy').textContent, /full ring/i);
+  const field = page.id('field');
+  page.clock.until(() => page.state() === 'open');
+  const earlyCharge = Number(field.style['--gate-charge']);
+  page.clock.until(() => page.id('status').textContent.includes('Dead center!'));
+  assert.equal(page.state(), 'open');
+  assert.ok(Number(field.style['--gate-charge']) > earlyCharge);
+  swat(page, 'keyboard');
+  assert.equal(field.dataset.feedback, 'caught');
 });

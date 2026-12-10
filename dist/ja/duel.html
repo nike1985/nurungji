@@ -13,30 +13,33 @@
   <link rel="alternate" hreflang="x-default" href="https://nurungji-midnight.sean53.chatgpt.site/duel">
   <meta name="theme-color" content="#182c32">
   <title>ヌルンジのホタル対決</title>
-  <meta name="description" content="同じコースにホタルが5匹。ヌルンジが追い込んだらつかまえて、友だちと記録を比べよう。">
+  <meta name="description" content="ヌルンジと5匹のホタルを追いかけよう。輪を通る瞬間に前足を伸ばして、友だちと同じコースで勝負！">
   <meta property="og:title" content="私のホタルの記録、超えられる？">
-  <meta property="og:description" content="ヌルンジと5匹のホタル。同じコースで勝負しよう！">
+  <meta property="og:description" content="ホタルは5匹、前足を出せるのは1匹に2回。同じコースでどちらが多く捕まえられるかな？">
   <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/duel-card.jpg">
   <link rel="icon" href="../art/icon.png"><link rel="stylesheet" href="../duel.css">
-  <script defer src="../language.js"></script><script src="../cat.js" defer></script><script src="../duel.js" defer></script>
+  <script defer src="../language.js"></script><script src="../cat.js" defer></script><script src="../duel-classic.js" defer></script><script defer src="../duel-sound.js"></script><script src="../duel.js" defer></script>
 <link rel="stylesheet" href="../language.css">
 </head>
 <body>
   <header class="bar"><a class="brand" href="duel.html"><img src="../art/icon.png" width="33" height="33" alt="">ヌルンジのホタル対決</a><div class="language-row"><a class="sister" href="guest.html">お昼寝便</a><select data-languages aria-label="表示言語"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja" selected>日本語</option></select></div></header>
   <main>
     <section class="match" aria-labelledby="duel-headline">
-      <div class="topline"><h1 id="duel-headline">早いのはどっち？</h1><p id="duel-record"></p></div>
-      <p id="duel-copy">ヌルンジがホタルを追い込んだら金色の輪をタップ。友だちも同じコースで挑戦できます。</p>
-      <div id="duel-field" tabindex="0" role="group" aria-label="ホタルのフィールド。金色の輪が現れたらタップするかスペースキーを押します。">
+      <div class="topline"><h1 id="duel-headline">ホタルを追いかけよう！</h1><p id="duel-record"></p></div>
+      <p id="duel-copy">ホタルが金色の輪を通る瞬間に、輪かホタルをタップすれば捕まえられます。最初の輪を見送り、次の狭いオレンジ色の輪を狙えば高得点！</p>
+      <div id="duel-field" tabindex="0" role="group" aria-label="ホタルのフィールド。ホタルが輪を通るときに、輪かホタルをタップしてください。キーボードではスペースキーかEnterを押します。">
         <div class="sky" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div>
         <canvas id="duel-cat" aria-hidden="true"></canvas>
+        <div id="duel-gate" aria-hidden="true" hidden></div>
+        <div id="duel-impact" aria-hidden="true" hidden></div>
+        <div id="duel-time" aria-hidden="true" hidden></div>
         <button type="button" id="duel-target" aria-label="ホタルをつかまえる" hidden><span class="firefly" aria-hidden="true"><i></i></span></button>
       </div>
       <div class="gamebar"><p id="duel-status" role="status" aria-live="polite">準備ができたら始めよう。</p><span id="duel-progress"></span></div>
       <div id="duel-results" aria-live="polite" hidden></div>
-      <div class="controls"><button id="duel-start" type="button">対決スタート</button><button id="duel-stop" type="button" hidden>中断 · Esc</button><button id="duel-share" type="button" hidden>記録を友だちに送る</button></div>
+      <div class="controls"><button id="duel-start" type="button">対決スタート</button><button id="duel-stop" type="button" hidden>中断 · Esc</button><button id="duel-share" type="button" hidden>記録を友だちに送る</button><button id="duel-sound" type="button" aria-pressed="false">効果音</button></div>
       <input id="duel-link" aria-label="友だちに送る対決リンク" type="text" readonly hidden>
     </section>
-    <footer><span>記録は編集できるリンクに保存されます。全体ランキングはありません。</span><a href="desktop.html">デスクのヌルンジ</a></footer>
+    <footer><span>友だちも同じルール、同じコースで遊べます。記録は編集できるリンクに入っています。</span><a href="desktop.html">デスクのヌルンジ</a></footer>
   </main>
 </body></html>

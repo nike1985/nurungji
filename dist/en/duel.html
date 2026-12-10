@@ -13,30 +13,33 @@
   <link rel="alternate" hreflang="x-default" href="https://nurungji-midnight.sean53.chatgpt.site/duel">
   <meta name="theme-color" content="#182c32">
   <title>Nurungji’s Firefly Duel</title>
-  <meta name="description" content="Five fireflies, one course. Catch them as Nurungji corners them and compare scores with a friend.">
+  <meta name="description" content="Chase five fireflies with Nurungji. Swat as each one flies through a ring, then challenge a friend to the same course.">
   <meta property="og:title" content="Can you beat my firefly score?">
-  <meta property="og:description" content="Five fireflies and a helpful cat. Your turn on the same course!">
+  <meta property="og:description" content="Five fireflies, two swats each. Who can catch more on the same course?">
   <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/duel-card.jpg">
   <link rel="icon" href="../art/icon.png"><link rel="stylesheet" href="../duel.css">
-  <script defer src="../language.js"></script><script src="../cat.js" defer></script><script src="../duel.js" defer></script>
+  <script defer src="../language.js"></script><script src="../cat.js" defer></script><script src="../duel-classic.js" defer></script><script defer src="../duel-sound.js"></script><script src="../duel.js" defer></script>
 <link rel="stylesheet" href="../language.css">
 </head>
 <body>
   <header class="bar"><a class="brand" href="duel.html"><img src="../art/icon.png" width="33" height="33" alt="">Nurungji’s Firefly Duel</a><div class="language-row"><a class="sister" href="guest.html">Nap note</a><select data-languages aria-label="Display language"><option lang="ko" value="ko">한국어</option><option lang="en" value="en" selected>English</option><option lang="ja" value="ja">日本語</option></select></div></header>
   <main>
     <section class="match" aria-labelledby="duel-headline">
-      <div class="topline"><h1 id="duel-headline">Who can catch them faster?</h1><p id="duel-record"></p></div>
-      <p id="duel-copy">When Nurungji corners a firefly, tap the golden ring. Your friend gets the same course.</p>
-      <div id="duel-field" tabindex="0" role="group" aria-label="Firefly field. Tap or press Space when the gold ring appears.">
+      <div class="topline"><h1 id="duel-headline">Chase the fireflies!</h1><p id="duel-record"></p></div>
+      <p id="duel-copy">Tap the firefly or the gold ring as they meet to bank a catch. Let the first ring pass untouched for a bigger score at the narrow amber ring.</p>
+      <div id="duel-field" tabindex="0" role="group" aria-label="Firefly field. Tap the ring or firefly as the firefly crosses the ring, or press Space or Enter.">
         <div class="sky" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div>
         <canvas id="duel-cat" aria-hidden="true"></canvas>
+        <div id="duel-gate" aria-hidden="true" hidden></div>
+        <div id="duel-impact" aria-hidden="true" hidden></div>
+        <div id="duel-time" aria-hidden="true" hidden></div>
         <button type="button" id="duel-target" aria-label="Catch the firefly" hidden><span class="firefly" aria-hidden="true"><i></i></span></button>
       </div>
       <div class="gamebar"><p id="duel-status" role="status" aria-live="polite">Start a round when you’re ready.</p><span id="duel-progress"></span></div>
       <div id="duel-results" aria-live="polite" hidden></div>
-      <div class="controls"><button id="duel-start" type="button">Start duel</button><button id="duel-stop" type="button" hidden>Quit round · Esc</button><button id="duel-share" type="button" hidden>Send my score</button></div>
+      <div class="controls"><button id="duel-start" type="button">Start duel</button><button id="duel-stop" type="button" hidden>Quit round · Esc</button><button id="duel-share" type="button" hidden>Send my score</button><button id="duel-sound" type="button" aria-pressed="false">Sound</button></div>
       <input id="duel-link" aria-label="Challenge link for your friend" type="text" readonly hidden>
     </section>
-    <footer><span>Scores are stored in editable links. There is no global leaderboard.</span><a href="desktop.html">Nurungji on your desk</a></footer>
+    <footer><span>Friends play the same course under the same rules. Scores travel in editable links.</span><a href="desktop.html">Nurungji on your desk</a></footer>
   </main>
 </body></html>

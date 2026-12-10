@@ -13,30 +13,33 @@
   <link rel="alternate" hreflang="x-default" href="https://nurungji-midnight.sean53.chatgpt.site/duel">
   <meta name="theme-color" content="#182c32">
   <title>누룽지의 반딧불이 대결</title>
-  <meta name="description" content="같은 코스, 다섯 마리. 누룽지가 반딧불이를 몰아주면 잡아서 친구와 기록을 겨뤄요.">
+  <meta name="description" content="누룽지와 반딧불이 다섯 마리를 뒤쫓아요. 고리를 통과하는 순간 앞발을 휘두르고, 같은 코스로 친구에게 도전하세요.">
   <meta property="og:title" content="내 반딧불이 기록, 이길 수 있어?">
-  <meta property="og:description" content="누룽지가 몰아주는 반딧불이 다섯 마리. 같은 코스에서 한 판!">
+  <meta property="og:description" content="반딧불이 다섯 마리, 앞발 두 번씩. 친구와 같은 코스에서 누가 더 많이 잡을까요?">
   <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/duel-card.jpg">
   <link rel="icon" href="art/icon.png"><link rel="stylesheet" href="duel.css">
-  <script defer src="language.js"></script><script src="cat.js" defer></script><script src="duel.js" defer></script>
+  <script defer src="language.js"></script><script src="cat.js" defer></script><script src="duel-classic.js" defer></script><script defer src="duel-sound.js"></script><script src="duel.js" defer></script>
 <link rel="stylesheet" href="language.css">
 </head>
 <body>
   <header class="bar"><a class="brand" href="duel.html"><img src="art/icon.png" width="33" height="33" alt="">누룽지의 반딧불이 대결</a><div class="language-row"><a class="sister" href="guest.html">낮잠 편지</a><select data-languages aria-label="표시 언어"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></div></header>
   <main>
     <section class="match" aria-labelledby="duel-headline">
-      <div class="topline"><h1 id="duel-headline">누가 더 빨리 잡을까?</h1><p id="duel-record"></p></div>
-      <p id="duel-copy">누룽지가 반딧불이를 몰면 금빛 고리를 눌러 주세요. 같은 코스를 친구와 겨뤄요.</p>
-      <div id="duel-field" tabindex="0" role="group" aria-label="반딧불이 경기장. 게임 중 금빛 고리가 나타나면 터치하거나 스페이스 키를 누르세요.">
+      <div class="topline"><h1 id="duel-headline">반딧불이를 쫓아라!</h1><p id="duel-record"></p></div>
+      <p id="duel-copy">반딧불이가 금빛 고리를 지날 때 고리나 반딧불이를 누르면 잡을 수 있어요. 첫 고리를 그냥 보내고 좁은 주황 고리를 노리면 더 큰 점수!</p>
+      <div id="duel-field" tabindex="0" role="group" aria-label="반딧불이 경기장. 반딧불이가 고리를 지날 때 고리나 반딧불이를 누르세요. 키보드는 스페이스바 또는 Enter입니다.">
         <div class="sky" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div>
         <canvas id="duel-cat" aria-hidden="true"></canvas>
+        <div id="duel-gate" aria-hidden="true" hidden></div>
+        <div id="duel-impact" aria-hidden="true" hidden></div>
+        <div id="duel-time" aria-hidden="true" hidden></div>
         <button type="button" id="duel-target" aria-label="반딧불이 잡기" hidden><span class="firefly" aria-hidden="true"><i></i></span></button>
       </div>
       <div class="gamebar"><p id="duel-status" role="status" aria-live="polite">준비되면 한 판 시작하세요.</p><span id="duel-progress"></span></div>
       <div id="duel-results" aria-live="polite" hidden></div>
-      <div class="controls"><button id="duel-start" type="button">대결 시작</button><button id="duel-stop" type="button" hidden>그만두기 · Esc</button><button id="duel-share" type="button" hidden>친구에게 내 기록 보내기</button></div>
+      <div class="controls"><button id="duel-start" type="button">대결 시작</button><button id="duel-stop" type="button" hidden>그만두기 · Esc</button><button id="duel-share" type="button" hidden>친구에게 내 기록 보내기</button><button id="duel-sound" type="button" aria-pressed="false">효과음</button></div>
       <input id="duel-link" aria-label="친구에게 보낼 대결 링크" type="text" readonly hidden>
     </section>
-    <footer><span>기록은 수정할 수 있는 링크에 저장해요. 전체 순위표는 없어요.</span><a href="desktop.html">책상 위의 누룽지</a></footer>
+    <footer><span>친구는 같은 규칙과 코스로 도전해요. 기록은 편집할 수 있는 링크에 담겨요.</span><a href="desktop.html">책상 위의 누룽지</a></footer>
   </main>
 </body></html>
