@@ -1,0 +1,60 @@
+name: Attach verified release files
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag with a draft release (for example v0.4.0)
+        required: true
+        type: string
+      windows_sha256:
+        description: SHA-256 of the locally verified Windows ZIP
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      WINDOWS_SHA256: ${{ inputs.windows_sha256 }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check release inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$WINDOWS_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = true
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: Fetch and verify the official Windows build
+        run: |
+          mkdir release
+          cd release
+          zip="nurungji-windows-${RELEASE_TAG#v}.zip"
+          curl --fail --silent --show-error --location --retry 2 \
+            "https://nurungji-midnight.sean53.chatgpt.site/$zip" --output "$zip"
+          printf '%s  %s\n' "$WINDOWS_SHA256" "$zip" > "${zip%.zip}.sha256"
+          sha256sum --check "${zip%.zip}.sha256"
+          unzip -tq "$zip"
+          cp ../dist/nurungji-demo.mp4 .
+      - name: Attach files to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: release
+        run: |
+          for file in *; do
+            existing=$(gh release view "$RELEASE_TAG" --json assets | jq -r --arg name "$file" '.assets[] | select(.name == $name) | .digest')
+            if [[ -z "$existing" ]]; then
+              gh release upload "$RELEASE_TAG" "$file"
+            else
+              test "$existing" = "sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            fi
+          done
