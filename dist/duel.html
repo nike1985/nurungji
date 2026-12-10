@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko" data-page="duel">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://nurungji-midnight.sean53.chatgpt.site/duel">
+  <meta name="share-url" content="https://nurungji-midnight.sean53.chatgpt.site/duel">
+  <meta property="og:url" content="https://nurungji-midnight.sean53.chatgpt.site/duel">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="ko" href="https://nurungji-midnight.sean53.chatgpt.site/duel?lang=ko">
+  <link rel="alternate" hreflang="en" href="https://nurungji-midnight.sean53.chatgpt.site/en/duel.html">
+  <link rel="alternate" hreflang="ja" href="https://nurungji-midnight.sean53.chatgpt.site/ja/duel.html">
+  <link rel="alternate" hreflang="x-default" href="https://nurungji-midnight.sean53.chatgpt.site/duel">
+  <meta name="theme-color" content="#182c32">
+  <title>누룽지의 반딧불이 대결</title>
+  <meta name="description" content="같은 코스, 다섯 마리. 누룽지가 반딧불이를 몰아주면 잡아서 친구와 기록을 겨뤄요.">
+  <meta property="og:title" content="내 반딧불이 기록, 이길 수 있어?">
+  <meta property="og:description" content="누룽지가 몰아주는 반딧불이 다섯 마리. 같은 코스에서 한 판!">
+  <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/duel-card.jpg">
+  <link rel="icon" href="art/icon.png"><link rel="stylesheet" href="duel.css">
+  <script defer src="language.js"></script><script src="cat.js" defer></script><script src="duel.js" defer></script>
+<link rel="stylesheet" href="language.css">
+</head>
+<body>
+  <header class="bar"><a class="brand" href="duel.html"><img src="art/icon.png" width="33" height="33" alt="">누룽지의 반딧불이 대결</a><div class="language-row"><a class="sister" href="guest.html">낮잠 편지</a><select data-languages aria-label="표시 언어"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></div></header>
+  <main>
+    <section class="match" aria-labelledby="duel-headline">
+      <div class="topline"><h1 id="duel-headline">누가 더 빨리 잡을까?</h1><p id="duel-record"></p></div>
+      <p id="duel-copy">누룽지가 반딧불이를 몰면 금빛 고리를 눌러 주세요. 같은 코스를 친구와 겨뤄요.</p>
+      <div id="duel-field" tabindex="0" role="group" aria-label="반딧불이 경기장. 게임 중 금빛 고리가 나타나면 터치하거나 스페이스 키를 누르세요.">
+        <div class="sky" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div>
+        <canvas id="duel-cat" aria-hidden="true"></canvas>
+        <button type="button" id="duel-target" aria-label="반딧불이 잡기" hidden><span class="firefly" aria-hidden="true"><i></i></span></button>
+      </div>
+      <div class="gamebar"><p id="duel-status" role="status" aria-live="polite">준비되면 한 판 시작하세요.</p><span id="duel-progress"></span></div>
+      <div id="duel-results" aria-live="polite" hidden></div>
+      <div class="controls"><button id="duel-start" type="button">대결 시작</button><button id="duel-stop" type="button" hidden>그만두기 · Esc</button><button id="duel-share" type="button" hidden>친구에게 내 기록 보내기</button></div>
+      <input id="duel-link" aria-label="친구에게 보낼 대결 링크" type="text" readonly hidden>
+    </section>
+    <footer><span>기록은 수정할 수 있는 링크에 저장해요. 전체 순위표는 없어요.</span><a href="desktop.html">책상 위의 누룽지</a></footer>
+  </main>
+</body></html>

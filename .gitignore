@@ -1,0 +1,14 @@
+.openai/
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+node_modules/
+jam.json
+dist/nurungji-source.zip
+desktop/build/
+dist/nurungji-windows-*.zip
+dist/nurungji-windows-*.sha256

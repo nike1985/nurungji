@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja" data-page="guest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://nurungji-midnight.sean53.chatgpt.site/ja/guest.html">
+  <meta name="share-url" content="https://nurungji-midnight.sean53.chatgpt.site/guest">
+  <meta property="og:url" content="https://nurungji-midnight.sean53.chatgpt.site/ja/guest.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="ko" href="https://nurungji-midnight.sean53.chatgpt.site/guest?lang=ko">
+  <link rel="alternate" hreflang="en" href="https://nurungji-midnight.sean53.chatgpt.site/en/guest.html">
+  <link rel="alternate" hreflang="ja" href="https://nurungji-midnight.sean53.chatgpt.site/ja/guest.html">
+  <link rel="alternate" hreflang="x-default" href="https://nurungji-midnight.sean53.chatgpt.site/guest">
+  <meta name="theme-color" content="#eeeadf">
+  <meta property="og:title" content="ヌルンジをちょっと預かって？">
+  <meta property="og:description" content="寝たふりかも。起きたら前足にご用心。">
+  <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/duel-card.jpg">
+  <meta name="description" content="友だちから届いた猫のお預かり便。起きたら遊んで、一緒に伸びをして、水をひと口。">
+  <title>ヌルンジをちょっと預かって？</title>
+  <link rel="icon" href="../art/icon.png"><link rel="stylesheet" href="../guest.css">
+  <script defer src="../language.js"></script><script src="../cat.js" defer></script><script src="../guest-play.js" defer></script><script src="../guest.js" defer></script>
+<link rel="stylesheet" href="../language.css">
+</head>
+<body>
+  <header class="bar"><a class="brand" href="guest.html"><img src="../art/icon.png" width="32" height="32" alt="">ヌルンジのお昼寝便</a><div class="language-row"><button type="button" id="guest-exit" hidden>遊びを終える · Esc</button><select data-languages aria-label="表示言語"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja" selected>日本語</option></select></div></header>
+  <main>
+    <article id="guest-card" data-state="idle" aria-labelledby="guest-title">
+      <div class="room" aria-hidden="true"><i class="window"></i><canvas id="guest-cat"></canvas></div>
+      <div class="letter">
+        <h1 id="guest-title" tabindex="-1">ヌルンジをちょっと預かって？</h1>
+        <p id="guest-line" aria-live="polite">いびきまでかいてるよ。起きたら、なぞなぞかホタル捕りに一回だけ付き合ってあげて。</p>
+        <div id="guest-stage"></div>
+        <div id="guest-actions"></div>
+        <div id="guest-welcome"><button type="button" id="guest-start">ちょっと預かる</button><button type="button" id="guest-share">友だちに送る</button></div>
+      </div>
+    </article>
+    <p id="guest-notice" role="status"></p>
+    <footer><span>前足のいたずらはこのページの中だけ。いつでも Esc で終われます。</span><a href="duel.html">友だちと記録対決</a><a href="desktop.html">デスクのヌルンジ</a></footer>
+  </main>
+</body></html>

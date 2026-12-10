@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja" data-page="desktop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://nurungji-midnight.sean53.chatgpt.site/ja/desktop.html">
+  <meta property="og:url" content="https://nurungji-midnight.sean53.chatgpt.site/ja/desktop.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="ko" href="https://nurungji-midnight.sean53.chatgpt.site/desktop.html?lang=ko">
+  <link rel="alternate" hreflang="en" href="https://nurungji-midnight.sean53.chatgpt.site/en/desktop.html">
+  <link rel="alternate" hreflang="ja" href="https://nurungji-midnight.sean53.chatgpt.site/ja/desktop.html">
+  <link rel="alternate" hreflang="x-default" href="https://nurungji-midnight.sean53.chatgpt.site/desktop.html">
+  <meta name="theme-color" content="#fbf6e9">
+  <title>ヌルンジと暮らす Windows デスクトップ</title>
+  <meta name="description" content="画面のすみでお昼寝。休憩の時間になると遊びに誘ってくれる三毛猫です。Windows 10・11 用。">
+  <meta property="og:title" content="デスクのヌルンジ">
+  <meta property="og:description" content="「そろそろ一緒に休まにゃい？」デスクトップで暮らす三毛猫ヌルンジ。">
+  <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/social.jpg">
+  <link rel="icon" href="../art/icon.png"><link rel="stylesheet" href="../desktop.css">
+  <script defer src="../language.js"></script><script defer src="../cat.js"></script><script defer src="../desk-preview.js"></script>
+<link rel="stylesheet" href="../language.css">
+</head>
+<body>
+  <header><div class="shell nav"><a class="wordmark" href="desktop.html"><img src="../art/icon.png" alt="" width="36" height="36">デスクのヌルンジ</a><nav class="desk-nav"><a class="game-link" href="guest.html">友だちにヌルンジを送る</a><a class="game-link" href="index.html">ゲームジャム</a><select data-languages aria-label="表示言語"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja" selected>日本語</option></select></nav></div></header>
+  <main class="shell">
+    <section class="feature">
+      <div class="intro">
+        <p class="eyebrow"><i></i>Windows のデスクトップ猫</p>
+        <h1>デスクのすみに<br><em>ヌルンジ</em>が一匹。</h1>
+        <p class="lead">作業中は画面のすみで香箱座り。休憩の時間には、ヌルンジと一緒に画面を飛び回るホタルをつかまえよう。</p>
+        <a class="download" href="../nurungji-windows-0.4.0.zip" download>Windows 版をダウンロード <span aria-hidden="true">↓</span></a>
+        <p class="caption">Windows 10 · 11 &nbsp; / &nbsp; バージョン 0.4.0 · ZIP</p>
+        <p><a href="duel.html">ブラウザーで友だちとホタル対決</a></p>
+      </div>
+      <div class="scene">
+        <div class="sceneart">
+          <span id="cat-line" class="bubble" aria-live="polite">ここでお昼寝していい？</span>
+          <canvas id="desktop-cat" role="img" aria-label="青緑のスカーフを巻いた三毛の子猫ヌルンジ"></canvas>
+        </div>
+        <div class="poses" aria-label="ヌルンジの動きを見る">
+          <button data-pose="paw" aria-pressed="false">前足でちょん</button>
+          <button data-pose="stretch" aria-pressed="false">のびーっ</button>
+          <button data-pose="shoulders" aria-pressed="false">肩をきゅっ</button>
+        </div>
+      </div>
+    </section>
+    <details id="demo"><summary>ヌルンジのホタル捕りを見る（10秒）</summary>
+      <video controls playsinline preload="none" width="800" aria-label="お昼寝から目を覚ましたヌルンジがホタルを捕まえる音声なしの動画" src="../nurungji-demo.mp4"></video>
+    </details>
+    <section class="guide" aria-label="ヌルンジとの暮らし方">
+      <article><h2>お迎えする</h2><p>ZIP を展開して <code>Nurungji.exe</code> を起動します。初めは画面の右下で静かに香箱座り。好きな位置までドラッグすると、次もそこで待っています。</p></article>
+      <article><h2>休憩の間隔を決める</h2><p>初期設定は30分間隔。猫を右クリックして1〜240分に変更するか、50分作業・10分休憩を選べます。ゲームとストレッチの時間も休憩に含まれます。</p></article>
+      <article><h2>一緒にホタルをつかまえる</h2><p>ヌルンジが追い込んだホタルが止まったらクリック。5回のうち3匹つかまえると、おやつがもらえます。失敗したらもう一度。成功したら一緒に伸びをして、水をひと口どうぞ。</p></article>
+    </section>
+    <details><summary>旧バージョンから更新</summary><p>トレイメニューからヌルンジを終了し、新しい ZIP を同じフォルダーに展開して <code>Nurungji.exe</code> を起動します。おやつと設定は引き継がれます。</p></details>
+    <details><summary>位置・自動起動・終了</summary><p>トレイアイコンを右クリックすると、右下へ戻す・ログイン時の自動起動・アプリの終了を選べます。遊びの途中で Esc を押すと、その遊びを終えます。</p></details>
+    <details><summary>実行ファイルとソース</summary><p>コード署名のないポータブル形式のオープンソースアプリです。設定とおやつはこのパソコンに保存されます。</p><p><a href="../nurungji-windows-0.4.0.sha256">ZIP の SHA-256</a> · <a href="../nurungji-source.zip" download>MIT ライセンスのソース</a> · <a href="https://github.com/nike1985/nurungji">GitHub リポジトリ</a></p></details>
+  </main>
+</body>
+</html>

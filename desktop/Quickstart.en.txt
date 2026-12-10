@@ -1,0 +1,23 @@
+Nurungji Desktop 0.4.0
+Windows 10 and 11
+
+Start and choose a language
+Extract the whole ZIP to a folder you can keep, then run Nurungji.exe. The cat settles in the lower-right corner. Drag it to your favorite spot. Right-click the cat or its icon in the notification area to open the menu. If you cannot see the icon, open the up arrow on the taskbar.
+Open Language to choose 한국어, English or 日本語. Changes take effect immediately and are remembered on this computer. Choose “Use Windows display language” to follow Windows again.
+
+Take a break with Nurungji
+Reminders start at 30-minute intervals. You can set an interval from 1 to 240 minutes, snooze an invitation for five minutes, or turn on “50 min work · 10 min break”.
+Choose a game when invited. In the firefly hunt, wait for the insect to stop and the gold ring to appear. Click the insect, or press Space or Enter while the game window has focus. Catch three out of five. In the fishing game, time your catch twice in three tries. A win earns a treat. If you miss the goal, you can retry the same game or quit with Esc.
+After a win, follow three seated stretches and have a sip of water. Confirm when you have had your drink. In 50/10 mode the ten minutes start when you accept the mission. You can rest for the remaining time or end the break early.
+
+Update or quit
+Esc closes the current activity. To close the desktop cat as well, choose Exit from its menu. Quit before extracting a newer ZIP to the same folder, then run the new Nurungji.exe. Treats and preferences are stored in %LOCALAPPDATA%\NurungjiDesk\settings.ini.
+If you enabled starting with Windows, turn it off before removing the executable. If you move the executable, set up automatic startup again from its new location. This portable app runs without administrator access or an account.
+
+Play a friend in a browser
+Open https://nurungji-midnight.sean53.chatgpt.site/duel and choose your language at the top. There are five fireflies and one chance per fly. Tap the gold ring or press Space or Enter when it appears. An early attempt uses your chance. Changing tabs ends that round. Finish the round and send your score link to a friend. They get the same positions and timing.
+More catches wins. If both players catch the same number, the shorter total reaction time for their successful catches wins. Equal times are a draw. The score is stored in the editable link. There is no global leaderboard.
+To send a napping cat instead, share https://nurungji-midnight.sean53.chatgpt.site/guest. The visitor chooses whether to look after Nurungji.
+
+Downloads: https://nurungji-midnight.sean53.chatgpt.site/desktop.html
+MIT License · Copyright © 2026 nike1985

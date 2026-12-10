@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko" data-page="index"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11142b">
+<meta property="og:title" content="고양이 몰래 라면 끓이기 · 한 줄 게임잼"><meta property="og:description" content="누룽지 몰래 한 그릇. 같은 주문에서 태어난 두 게임을 해 보고 친구에게 도전장을 보내세요."><meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/social.jpg"><meta name="description" content="한 줄 주제로 만든 두 개의 미니게임. 누룽지 몰래 라면을 끓이고 나만의 게임잼을 공유하세요.">
+<title>고양이 몰래 라면 끓이기 · 한 줄 게임잼</title><link rel="icon" href="art/icon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="language.css"><style>.topin{flex-wrap:wrap;gap:2px 10px}.topin nav{flex-wrap:wrap;margin-inline-start:auto}html:lang(ja) body{word-break:normal;line-break:strict}</style><script defer src="language.js"></script></head><body>
+<header class="top"><div class="wide topin"><a class="brand" href="index.html" aria-label="한 줄 게임잼 첫 화면"><img src="art/icon.png" width="36" height="36" alt="">한 줄 게임잼</a><nav><button id="make" class="plain">내 잼 만들기</button><button id="sound" class="plain" aria-pressed="false">소리 꺼짐</button><select data-languages aria-label="표시 언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select></nav></div></header>
+<main class="wide" id="main">
+<section id="lobby">
+<div class="poster"><img class="keyart" src="art/midnight-kitchen.webp" alt="청록색 스카프를 맨 삼색고양이 누룽지가 김이 오르는 라면 냄비를 곁눈질합니다." fetchpriority="high"><div class="shade"></div>
+<div class="postertext"><p class="eyebrow"><span class="moon">☾</span> 오늘의 게임잼</p><h1 id="jamtitle">고양이 몰래<br><em>라면 끓이기</em></h1><p id="intro">같은 한 줄에서 태어난 두 게임.<br>누룽지가 알아채기 전에 한 그릇 완성하세요.</p><div class="buttons"><button id="quick" class="butter">첫 판 시작</button><button id="share" class="glass">링크 공유</button></div></div>
+<button class="pet" id="pet" aria-label="누룽지 쓰다듬기">누룽지 쓰다듬기</button><span class="speech" id="speech" role="status" hidden></span></div>
+<a class="desk-banner" href="desktop.html"><span>책상 위의 누룽지</span><small>Windows 데스크톱 고양이 받기</small></a>
+<div class="sectionhead"><h2>어떤 판부터 할까요?</h2><span>각각 약 20초</span></div>
+<div class="decks">
+<button class="deck leafy" data-game="stealth"><span class="deckicon" aria-hidden="true">♨</span><span class="decktext"><small>눈치 게임</small><strong id="title-a">보글보글 눈치전</strong><span>누르고 끓이기 · 귀가 쫑긋하면 멈추기</span></span><span class="playicon" aria-hidden="true">▶</span></button>
+<button class="deck rosy" data-game="rhythm"><span class="deckicon" aria-hidden="true">♫</span><span class="decktext"><small>리듬 게임</small><strong id="title-b">냄비 뚜껑 비트</strong><span>다가오는 뚜껑이 맞닿을 때 탭하기</span></span><span class="playicon" aria-hidden="true">▶</span></button>
+</div>
+<section id="vote-box" class="vote" aria-labelledby="votetitle"><div><h2 id="votetitle">다시 하고 싶은 판은?</h2><p id="vote-note"></p><div id="reveal" aria-live="polite" hidden></div></div><div class="buttons"><button id="vote-a">눈치 게임</button><button id="vote-b">리듬 게임</button></div></section>
+</section>
+<section id="arena" hidden><div class="gamenav"><button id="back" class="plain">목록으로</button><h1 id="active-title"></h1><span id="gametype"></span></div><div id="stage"></div><div id="end" hidden></div></section>
+<footer><a href="guest.html">친구에게 낮잠 편지 보내기</a><a href="desktop.html">데스크톱 누룽지 · Windows용</a><a href="nurungji-source.zip" download>오픈소스 내려받기</a></footer></main>
+<dialog id="maker"><form method="dialog" class="dialog-head"><h2>내 잼 만들기</h2><button aria-label="닫기">닫기</button></form>
+<p>누룽지와 두 게임의 규칙을 바탕으로 나만의 주제와 대사를 붙여 보세요. 만든 판은 링크에 저장됩니다.</p>
+<form id="custom"><label>한 줄 주제<input id="prompt" maxlength="120" required></label><label>눈치 게임 이름<input id="aname" maxlength="30" required></label><label>눈치 게임 대사<input id="aline" maxlength="80" required></label><label>리듬 게임 이름<input id="bname" maxlength="30" required></label><label>리듬 게임 대사<input id="bline" maxlength="80" required></label><button class="butter" type="submit">이 주제로 플레이</button></form>
+<details><summary>두 AI 모델에게 맡기기</summary><p>소스에 포함된 <code>tools/create_jam.py</code>에 주제와 모델 두 개를 지정하면 각 모델이 게임 이름과 대사를 쓰고 플레이 링크를 만듭니다. 두 규칙은 눈치와 리듬으로 고정됩니다. Ollama 또는 OpenAI 호환 모델을 연결할 수 있습니다.</p><a href="nurungji-source.zip" download>소스와 실행 안내 받기</a></details></dialog>
+<dialog id="link-dialog"><form method="dialog" class="dialog-head"><h2>친구에게 보내기</h2><button>닫기</button></form><p>링크를 복사하면 친구도 같은 주제와 난이도로 시작합니다.</p><input aria-label="공유 링크" id="link-value" readonly></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="cat.js" defer></script><script src="stealth.js" defer></script><script src="rhythm.js" defer></script><script src="postcard.js" defer></script><script src="app.js" defer></script>
+</body></html>
