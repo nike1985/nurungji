@@ -17,7 +17,7 @@ trap cleanup EXIT
     -r:System.Windows.Forms -r:System.Drawing \
     "-resource:$src/Art/kitten.png,NurungjiDesk.kitten.png" \
     "-resource:$src/Art/kitten.ico,NurungjiDesk.kitten.ico" \
-    "-out:$work/tests.exe" "$src"/*.cs "$src/tests/UiLangTests.cs"
+    "-out:$work/tests.exe" "$src"/*.cs "$src/tests/UiLangTests.cs" "$src/tests/PetInteractionTests.cs"
 
 "${XVFB:-Xvfb}" -displayfd 3 -screen 0 1024x768x24 -nolisten tcp \
     3>"$work/display" >"$work/xvfb.log" 2>&1 &
@@ -33,4 +33,10 @@ export XDG_DATA_HOME="$work/data" XDG_CONFIG_HOME="$work/config" MONO_REGISTRY_P
 for scenario in "fresh ja-JP" "restore ko-KR" "fallback fr-FR"; do
     read -r phase culture <<< "$scenario"
     timeout 25 "${MONO:-mono}" "$work/tests.exe" "$phase" "$culture" "$work/data"
+done
+for phase in pet-fresh pet-old-on pet-old-off; do
+    profile="$work/$phase"
+    mkdir "$profile"
+    touch "$profile/.nurungji-locale-test"
+    XDG_DATA_HOME="$profile" timeout 25 "${MONO:-mono}" "$work/tests.exe" "$phase" en-US "$profile"
 done

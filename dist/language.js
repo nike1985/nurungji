@@ -49,7 +49,7 @@
   if (explicit) for (const a of document.querySelectorAll('a[href]')) {
     const link = new URL(a.href);
     const path = link.pathname.slice(root.pathname.length);
-    const pageLink = /^(?:(?:en|ja)\/)?(?:(?:index|guest|duel|desktop)(?:\.html)?\/?)?$/.test(path);
+    const pageLink = /^(?:(?:en|ja)\/)?(?:(?:index|jam|guest|duel|desktop)(?:\.html)?\/?)?$/.test(path);
     if (link.href.startsWith(root.href) && pageLink && !a.hasAttribute('download')) {
       link.searchParams.set('lang', current);
       a.href = link.href;

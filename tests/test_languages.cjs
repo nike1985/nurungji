@@ -10,7 +10,7 @@ const defaultRoot = 'https://example.test/games/nurungji/';
 const preferenceKey = 'nurungji-language';
 
 function openPage({
-  root = defaultRoot, edition = 'ko', page = 'index', href, languages = ['en-US'],
+  root = defaultRoot, edition = 'ko', page = 'desktop', href, languages = ['en-US'],
   saved, storageBlocked = false, links = [], missingHTML = false
 } = {}) {
   const folder = edition === 'ko' ? '' : edition + '/';
@@ -71,7 +71,7 @@ test('the neutral edition picks the first supported browser language and falls b
   ]) {
     const {location, entries} = openPage({languages});
     if (edition === 'ko') assert.equal(location.destination, undefined);
-    else assert.equal(location.destination.href, new URL(edition + '/index.html', defaultRoot).href);
+    else assert.equal(location.destination.href, new URL(edition + '/desktop.html', defaultRoot).href);
     assert.equal(entries.size, 0, 'Browser detection must leave the visitor’s preference unset');
   }
 });
@@ -83,7 +83,7 @@ test('saved English, Japanese, or Korean takes precedence on the neutral edition
     else assert.equal(location.destination.href, new URL(saved + '/guest.html', defaultRoot).href);
   }
   const invalid = openPage({saved: 'unknown', languages: ['ja']});
-  assert.equal(invalid.location.destination.pathname, '/games/nurungji/ja/index.html');
+  assert.equal(invalid.location.destination.pathname, '/games/nurungji/ja/desktop.html');
 });
 
 test('a linked edition outranks the saved choice and browser, and ignores invalid language queries', () => {
@@ -168,4 +168,23 @@ test('loading the script without an HTML root has no side effects', () => {
   assert.equal(location.destination, undefined);
   assert.equal(entries.size, 0);
   assert.equal(select.children.length, 0);
+});
+
+test('the home page offers the resident desktop cat and preserves previously shared jam links', () => {
+  for (const edition of ['', 'en', 'ja']) {
+    const html = fs.readFileSync(path.join(dist, edition, 'index.html'), 'utf8');
+    assert.match(html, /data-page="desktop"/);
+    assert.match(html, /href="(?:\.\.\/)?nurungji-windows-[\d.]+\.zip"/);
+    const script = /<head>\s*<script>([\s\S]+?)<\/script>/.exec(html);
+    assert.ok(script, 'legacy fragments must be handled before language detection');
+    const query = '?lang=' + (edition || 'ko');
+    for (const hash of ['', '#download', '#jam=YWI']) {
+      let destination;
+      vm.runInNewContext(script[1], {location: {
+        hash, search:query, replace(url) { destination = url; },
+      }});
+      assert.equal(destination, hash.startsWith('#jam=') ? 'jam.html' + query + hash : undefined);
+    }
+    assert.match(fs.readFileSync(path.join(dist, edition, 'jam.html'), 'utf8'), /data-page="jam"/);
+  }
 });

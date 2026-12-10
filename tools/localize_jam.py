@@ -31,7 +31,7 @@ def localize(source, catalog, filename, locale):
     untranslated = re.search(r"[가-힣]+", text.replace(">한국어</option>", "></option>"))
     if untranslated:
         raise ValueError(f"{filename}: missing {locale} text for {untranslated.group()!r}")
-    if filename == "index.html":
+    if filename == "jam.html":
         text = text.replace('<html lang="ko"', f'<html lang="{locale}"')
         for kind, asset in (
             ("src", "art/"), ("src", "language.js"), ("src", "cat.js"),
@@ -59,7 +59,7 @@ def localize(source, catalog, filename, locale):
 
 def build(check=False):
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-    for filename in ("index.html", "app.js", "stealth.js", "rhythm.js", "postcard.js"):
+    for filename in ("jam.html", "app.js", "stealth.js", "rhythm.js", "postcard.js"):
         source = (DIST / filename).read_text(encoding="utf-8")
         for locale in LOCALES:
             path = DIST / locale / filename

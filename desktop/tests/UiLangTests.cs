@@ -123,6 +123,12 @@ namespace NurungjiDesk.Tests
                 Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(args[1]);
                 CheckResolution();
                 Application.EnableVisualStyles();
+                if (args[0].StartsWith("pet-", StringComparison.Ordinal))
+                {
+                    PetInteractionTests.Run(args[0], expectedProfile);
+                    Console.WriteLine("PASS desktop " + args[0]);
+                    return 0;
+                }
                 using (ResidentContext context = new ResidentContext())
                 {
                     try

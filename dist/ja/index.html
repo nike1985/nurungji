@@ -1,28 +1,99 @@
-<!doctype html><html lang="ja" data-page="index"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11142b">
-<meta property="og:title" content="夜ふけのこっそりラーメン · 一行ゲームジャム"><meta property="og:description" content="お題はひとつ、ゲームはふたつ。ヌルンジが眠っているうちにラーメンを作って、友だちにも挑戦してもらおう。"><meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/social.jpg"><meta name="description" content="一行のお題から生まれたふたつのミニゲーム。ヌルンジに内緒でラーメンを作ったり、自分のお題で友だちを誘ったりしよう。">
-<title>夜ふけのこっそりラーメン · 一行ゲームジャム</title><link rel="icon" href="../art/icon.png"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../language.css"><style>.topin{flex-wrap:wrap;gap:2px 10px}.topin nav{flex-wrap:wrap;margin-inline-start:auto}html:lang(ja) body{word-break:normal;line-break:strict}</style><script defer src="../language.js"></script></head><body>
-<header class="top"><div class="wide topin"><a class="brand" href="index.html" aria-label="一行ゲームジャムのホーム"><img src="../art/icon.png" width="36" height="36" alt="">一行ゲームジャム</a><nav><button id="make" class="plain">お題を作る</button><button id="sound" class="plain" aria-pressed="false">音声オフ</button><select data-languages aria-label="表示言語"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option selected value="ja" lang="ja">日本語</option></select></nav></div></header>
-<main class="wide" id="main">
-<section id="lobby">
-<div class="poster"><img class="keyart" src="../art/midnight-kitchen.webp" alt="青緑のスカーフを巻いた三毛猫のヌルンジが、湯気の立つラーメン鍋を横目で見ています。" fetchpriority="high"><div class="shade"></div>
-<div class="postertext"><p class="eyebrow"><span class="moon">☾</span> 今夜のゲームジャム</p><h1 id="jamtitle">夜ふけの<br><em>こっそりラーメン</em></h1><p id="intro">ひとつのお題から生まれた、ふたつのゲーム。<br>ヌルンジに見つかる前に、一杯作ろう。</p><div class="buttons"><button id="quick" class="butter">遊んでみる</button><button id="share" class="glass">リンクを共有</button></div></div>
-<button class="pet" id="pet" aria-label="ヌルンジをなでる">ヌルンジをなでる</button><span class="speech" id="speech" role="status" hidden></span></div>
-<a class="desk-banner" href="desktop.html"><span>デスクトップのヌルンジ</span><small>Windows版をダウンロード</small></a>
-<div class="sectionhead"><h2>どちらから遊ぶ？</h2><span>どちらも約20秒</span></div>
-<div class="decks">
-<button class="deck leafy" data-game="stealth"><span class="deckicon" aria-hidden="true">♨</span><span class="decktext"><small>こっそりゲーム</small><strong id="title-a">こっそりぐつぐつ</strong><span>押して煮込もう。耳がピクッとしたら手を離して。</span></span><span class="playicon" aria-hidden="true">▶</span></button>
-<button class="deck rosy" data-game="rhythm"><span class="deckicon" aria-hidden="true">♫</span><span class="decktext"><small>リズムゲーム</small><strong id="title-b">鍋ぶたビート</strong><span>動くふたが線に重なったらタップ。</span></span><span class="playicon" aria-hidden="true">▶</span></button>
-</div>
-<section id="vote-box" class="vote" aria-labelledby="votetitle"><div><h2 id="votetitle">もう一度遊びたいのは？</h2><p id="vote-note"></p><div id="reveal" aria-live="polite" hidden></div></div><div class="buttons"><button id="vote-a">こっそりゲーム</button><button id="vote-b">リズムゲーム</button></div></section>
-</section>
-<section id="arena" hidden><div class="gamenav"><button id="back" class="plain">ゲーム一覧へ</button><h1 id="active-title"></h1><span id="gametype"></span></div><div id="stage"></div><div id="end" hidden></div></section>
-<footer><a href="guest.html">友だちにお昼寝レターを送る</a><a href="desktop.html">デスクトップのヌルンジ · Windows版</a><a href="../nurungji-source.zip" download>ソースをダウンロード</a></footer></main>
-<dialog id="maker"><form method="dialog" class="dialog-head"><h2>お題を作る</h2><button aria-label="閉じる">閉じる</button></form>
-<p>ふたつのゲームに、好きなお題や名前、ヌルンジのセリフを付けよう。作った内容はリンクに保存されます。</p>
-<form id="custom"><label>一行のお題<input id="prompt" maxlength="120" required></label><label>こっそりゲームの名前<input id="aname" maxlength="30" required></label><label>こっそりゲームのセリフ<input id="aline" maxlength="80" required></label><label>リズムゲームの名前<input id="bname" maxlength="30" required></label><label>リズムゲームのセリフ<input id="bline" maxlength="80" required></label><button class="butter" type="submit">このお題で遊ぶ</button></form>
-<details><summary>ふたつのAIモデルに頼む</summary><p>ソースに含まれる <code>tools/create_jam.py</code> にお題とふたつのモデル名を指定します。各モデルがそれぞれのゲームの名前とセリフを書き、スクリプトが遊べるリンクを作ります。こっそりゲームとリズムゲームのルールは共通です。OllamaまたはOpenAI互換のエンドポイントを利用できます。</p><a href="../nurungji-source.zip" download>ソースと使い方を入手</a></details></dialog>
-<dialog id="link-dialog"><form method="dialog" class="dialog-head"><h2>友だちに送る</h2><button>閉じる</button></form><p>リンクをコピーして送ると、友だちも同じお題と難しさで遊べます。</p><input aria-label="共有リンク" id="link-value" readonly></dialog>
-<div id="toast" role="status" aria-live="polite"></div>
-<script src="../cat.js" defer></script><script src="stealth.js" defer></script><script src="rhythm.js" defer></script><script src="postcard.js" defer></script><script src="app.js" defer></script>
-</body></html>
+<!doctype html>
+<html lang="ja" data-page="desktop">
+<head><script>if(location.hash.startsWith('#jam='))location.replace('jam.html'+location.search+location.hash)</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://nurungji-midnight.sean53.chatgpt.site/ja/desktop.html">
+  <meta property="og:url" content="https://nurungji-midnight.sean53.chatgpt.site/ja/desktop.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="ko" href="https://nurungji-midnight.sean53.chatgpt.site/desktop.html?lang=ko">
+  <link rel="alternate" hreflang="en" href="https://nurungji-midnight.sean53.chatgpt.site/en/desktop.html">
+  <link rel="alternate" hreflang="ja" href="https://nurungji-midnight.sean53.chatgpt.site/ja/desktop.html">
+  <link rel="alternate" hreflang="x-default" href="https://nurungji-midnight.sean53.chatgpt.site/desktop.html">
+  <meta name="theme-color" content="#fbf6e9">
+  <title>ヌルンジと暮らす Windows デスクトップ</title>
+  <meta name="description" content="画面の右下で香箱座りをする小さな三毛猫。Windows 10・11 用のヌルンジをダウンロードできます。">
+  <meta property="og:title" content="デスクのヌルンジ">
+  <meta property="og:description" content="文章を書いたりウィンドウを切り替えたりしても、そばにいてくれる小さなデスクトップ猫。">
+  <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/nurungji-desktop.png">
+  <link rel="icon" href="../art/icon.png"><link rel="stylesheet" href="../desktop.css">
+  <script defer src="../language.js"></script><script defer src="../cat.js"></script><script defer src="../desk-preview.js"></script>
+<link rel="stylesheet" href="../language.css">
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="wordmark" href="desktop.html"><img src="../art/icon.png" alt="" width="36" height="36">デスクのヌルンジ</a>
+      <nav class="desk-nav">
+        <a href="#setup">使い方</a>
+        <select data-languages aria-label="表示言語"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja" selected>日本語</option></select>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="feature" aria-labelledby="desktop-title">
+      <div class="intro">
+        <p class="eyebrow">Windows のデスクトップ猫</p>
+        <h1 id="desktop-title">デスクのすみに<br><em>ヌルンジ</em>が一匹。</h1>
+        <p class="lead">文章を書いても、別のウィンドウに切り替えても、ヌルンジは画面の右下で前足をしまってくつろぎます。</p>
+        <a class="download" id="download" href="../nurungji-windows-0.4.1.zip" download>Windows 版をダウンロード <span aria-hidden="true">↓</span></a>
+        <p class="caption">Windows 10 · 11 &nbsp; / &nbsp; バージョン 0.4.1 · ZIP</p>
+      </div>
+      <figure id="desktop-preview">
+        <div class="film">
+          <video controls playsinline preload="metadata" width="960" height="540" poster="../art/nurungji-desktop.png" src="../nurungji-desktop.mp4" aria-label="別のウィンドウを操作している間も、画面のすみに座っているヌルンジ">
+            <a href="../nurungji-desktop.mp4">デスクトップの動画を開く</a>
+          </video>
+          <button class="film-play" type="button" hidden><span><i aria-hidden="true">▶</i> 動画を再生</span></button>
+        </div>
+        <figcaption>Mono 環境で撮影したデスクトップアプリの動作 · 音声なし</figcaption>
+      </figure>
+    </section>
+    <section id="setup" class="guide" aria-label="ヌルンジとの暮らし方">
+      <article>
+        <h2>お迎えする</h2>
+        <p>ZIP を展開して <code>Nurungji.exe</code> を起動します。猫を好きな場所にドラッグすると、次に起動したときもそこで待っています。</p>
+      </article>
+      <article>
+        <h2>自動起動と終了</h2>
+        <p>サインイン時に会いたいときは、猫かトレイのアイコンを右クリックして「Windows サインイン時に起動」をオンにします。同じメニューの「終了」でいつでもアプリを閉じられます。</p>
+      </article>
+      <article>
+        <h2>休憩のお知らせ</h2>
+        <p>初めて起動したとき、お知らせはオフです。必要になったら「休憩のお知らせをオンにする」を選んでください。間隔は1～240分、または50分作業・10分休憩に設定できます。</p>
+      </article>
+    </section>
+    <section class="help" aria-label="設定と更新">
+      <article>
+        <h2>位置とアップデート</h2>
+        <p>トレイメニューで「猫を右下に移動」を選ぶと、ヌルンジが元のすみに戻ります。更新するときはアプリを終了し、新しい ZIP を同じフォルダーに展開してもう一度起動します。おやつと設定は引き継がれます。</p>
+      </article>
+      <article>
+        <h2>実行ファイルとソース</h2>
+        <p>コード署名のないポータブル形式のオープンソースアプリです。設定とおやつはこのパソコンに保存されます。</p>
+        <p class="links"><a href="https://github.com/nike1985/nurungji/blob/main/desktop/Quickstart.ja.txt">Windows 版の使い方</a><a href="../nurungji-windows-0.4.1.sha256">ZIP の SHA-256</a><a href="../nurungji-source.zip" download>MIT ライセンスのソース</a><a href="https://github.com/nike1985/nurungji">GitHub リポジトリ</a></p>
+      </article>
+    </section>
+    <section class="extra" aria-labelledby="play-heading">
+      <div class="extra-copy">
+        <h2 id="play-heading">ヌルンジと遊びたいとき</h2>
+        <p>ヌルンジが追い込んだホタルが止まったらクリック。5回のうち3匹つかまえると、おやつがもらえます。失敗したらもう一度。成功したら一緒に伸びをして、水をひと口どうぞ。</p>
+        <p class="links"><a href="duel.html">ブラウザーで友だちとホタル対決</a><a href="guest.html">友だちにヌルンジを送る</a><a href="jam.html">ゲームジャム</a></p>
+        <details id="demo"><summary>ヌルンジのホタル捕りを見る（10秒）</summary><video controls playsinline preload="none" width="800" aria-label="金の輪を逃し、オレンジの輪で挽回するホタル追跡戦の音声なしの動画" src="../nurungji-demo.mp4"></video></details>
+      </div>
+      <div class="scene">
+        <div class="sceneart">
+          <span id="cat-line" class="bubble" aria-live="polite">ここでお昼寝していい？</span>
+          <canvas id="desktop-cat" role="img" aria-label="青緑のスカーフを巻いた三毛の子猫ヌルンジ"></canvas>
+        </div>
+        <div class="poses" aria-label="ヌルンジの動きを見る">
+          <button data-pose="paw" aria-pressed="false">前足でちょん</button>
+          <button data-pose="stretch" aria-pressed="false">のびーっ</button>
+          <button data-pose="shoulders" aria-pressed="false">肩をきゅっ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

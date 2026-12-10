@@ -1,4 +1,19 @@
 (() => {
+  const video = document.querySelector('#desktop-preview video');
+  const play = document.querySelector('#desktop-preview .film-play');
+  if (video && play) {
+    // Native controls cover the cat in the poster's lower corner on small screens.
+    const showPoster = () => { video.controls = false; play.hidden = false; };
+    const showControls = () => { video.controls = true; play.hidden = true; };
+    showPoster();
+    play.addEventListener('click', () => {
+      showControls();
+      video.focus();
+      video.play().catch(() => { showPoster(); play.focus(); });
+    });
+    video.addEventListener('play', showControls);
+    video.addEventListener('ended', showPoster);
+  }
   const canvas = document.getElementById('desktop-cat');
   const ctx = canvas.getContext('2d');
   const bubble = document.getElementById('cat-line');

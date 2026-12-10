@@ -47,7 +47,7 @@ namespace NurungjiDesk.Tests
             ReminderSchedule clock = new ReminderSchedule();
             clock.Snooze(Start);
             Check(clock.DueUtc == Start.AddMinutes(5), "Snooze is not five minutes");
-            DeskSettings settings = new DeskSettings { IntervalMinutes = 45, SnoozeUntilUtc = clock.DueUtc };
+            DeskSettings settings = new DeskSettings { Paused = false, IntervalMinutes = 45, SnoozeUntilUtc = clock.DueUtc };
             ReminderSchedule restored = new ReminderSchedule();
             restored.Restore(Start.AddMinutes(3), settings);
             Check(!restored.Poll(Start.AddMinutes(4), false, false), "Restart canceled the snooze");
@@ -63,7 +63,7 @@ namespace NurungjiDesk.Tests
             SettingsStore store = new SettingsStore(path);
             bool firstRun; string error;
             DeskSettings fresh = store.Load(out firstRun, out error);
-            Check(firstRun && error == null && fresh.IntervalMinutes == 30 && fresh.Treats == 0,
+            Check(firstRun && error == null && fresh.IntervalMinutes == 30 && fresh.Treats == 0 && fresh.Paused && fresh.ShowPet,
                   "Unexpected first-run defaults");
             fresh.Treats = 4;
             Check(store.Save(fresh), "Initial save failed");
@@ -85,7 +85,7 @@ namespace NurungjiDesk.Tests
             SettingsStore store = new SettingsStore(path);
             bool firstRun; string error;
             DeskSettings settings = store.Load(out firstRun, out error);
-            Check(!firstRun && error == null && !settings.WorkRestMode && settings.EffectiveIntervalMinutes == 17,
+            Check(!firstRun && error == null && !settings.Paused && !settings.WorkRestMode && settings.EffectiveIntervalMinutes == 17,
                   "An existing user was switched to the 50-minute work block");
             settings.WorkRestMode = true;
             Check(store.Save(settings), "Could not save work/rest opt-in");
@@ -105,6 +105,18 @@ namespace NurungjiDesk.Tests
             clock.ChangeMode(Start.AddMinutes(56), settings);
             Check(!settings.WorkRestMode && clock.Pending && clock.DueUtc == Start.AddMinutes(73),
                   "Turning off work/rest lost the pending invitation or the custom interval");
+        }
+
+        private static void RawReminderPreferences()
+        {
+            string[] profiles = { "interval=30\npaused=False", "interval=30\npaused=True", "interval=47", "interval=47\npaused=broken", "", "interval=bad" };
+            bool[] expected = { false, true, false, true, true, true };
+            for (int i = 0; i < profiles.Length; i++)
+            {
+                DeskSettings settings = new DeskSettings();
+                settings.Parse(profiles[i].Split('\n'));
+                Check(settings.Paused == expected[i], "Incorrect reminder state for old profile: " + profiles[i]);
+            }
         }
 
         private static void InvalidSettingsRecover(string directory)
@@ -143,9 +155,10 @@ namespace NurungjiDesk.Tests
                 SnoozeSurvivesRestart();
                 SettingsSurviveReplacement(directory);
                 WorkRestModePreservesCustomInterval(directory);
+                RawReminderPreferences();
                 InvalidSettingsRecover(directory);
                 FailedWriteLeavesNoTempFile(directory);
-                Console.WriteLine("PASS: 7 scheduling and settings scenarios");
+                Console.WriteLine("PASS: 8 scheduling and settings scenarios");
                 return 0;
             }
             catch (Exception ex)

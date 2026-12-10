@@ -6,11 +6,11 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("누룽지")]
 [assembly: AssemblyProduct("Nurungji Desktop")]
-[assembly: AssemblyDescription("누룽지와 함께하는 Windows 데스크톱 휴식 시간")]
+[assembly: AssemblyDescription("Windows 바탕화면에 머무는 고양이 누룽지")]
 [assembly: AssemblyCompany("nike1985")]
 [assembly: AssemblyCopyright("Copyright © 2026 nike1985")]
-[assembly: AssemblyVersion("0.4.0.0")]
-[assembly: AssemblyFileVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.4.1.0")]
+[assembly: AssemblyFileVersion("0.4.1.0")]
 
 namespace NurungjiDesk
 {

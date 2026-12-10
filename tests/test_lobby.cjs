@@ -34,7 +34,7 @@ class Element extends EventTarget {
 function openLobby(hash = '', storage = new Map(), locale = 'ko') {
   const edition = locale === 'ko' ? dist : path.join(dist, locale);
   const code = fs.readFileSync(path.join(edition, 'app.js'), 'utf8');
-  const html = fs.readFileSync(path.join(edition, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(edition, 'jam.html'), 'utf8');
   const document = {};
   const element = () => new Element(document);
   const ids = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match => [match[1], element()]));

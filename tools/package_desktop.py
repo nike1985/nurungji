@@ -7,7 +7,7 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "nurungji-windows-0.4.0"
+NAME = "nurungji-windows-0.4.1"
 
 
 def build(executable):

@@ -14,7 +14,7 @@ namespace NurungjiDesk
         internal bool WorkRestMode;
         internal int EffectiveIntervalMinutes { get { return WorkRestMode ? 50 : IntervalMinutes; } }
         internal int Treats;
-        internal bool Paused;
+        internal bool Paused = true;
         internal bool ShowPet = true;
         internal bool HasPosition;
         internal int X, Y;
@@ -22,7 +22,7 @@ namespace NurungjiDesk
 
         internal void Parse(string[] lines)
         {
-            bool xRead = false, yRead = false;
+            bool xRead = false, yRead = false, intervalRead = false, pauseKeySeen = false;
             foreach (string line in lines)
             {
                 int sep = line.IndexOf('=');
@@ -36,7 +36,10 @@ namespace NurungjiDesk
                         else Language = "auto";
                         break;
                     case "interval":
-                        if (int.TryParse(value, out n) && n >= 1 && n <= 240) IntervalMinutes = n;
+                        if (int.TryParse(value, out n) && n >= 1 && n <= 240)
+                        {
+                            IntervalMinutes = n; intervalRead = true;
+                        }
                         break;
                     case "treats":
                         if (int.TryParse(value, out n) && n >= 0) Treats = n;
@@ -45,6 +48,7 @@ namespace NurungjiDesk
                         if (bool.TryParse(value, out on)) WorkRestMode = on;
                         break;
                     case "paused":
+                        pauseKeySeen = true;
                         if (bool.TryParse(value, out on)) Paused = on;
                         break;
                     case "showPet":
@@ -58,6 +62,8 @@ namespace NurungjiDesk
                         break;
                 }
             }
+            // Older interval-only profiles used their saved interval immediately.
+            if (intervalRead && !pauseKeySeen) Paused = false;
             HasPosition = xRead && yRead;
         }
 

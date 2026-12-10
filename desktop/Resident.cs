@@ -266,7 +266,7 @@ namespace NurungjiDesk
             // so a saved hidden pet stays hidden, and close explicitly on exit.
             pet.FormClosed += delegate { if (!closing) ExitThread(); };
             pet.Place(settings);
-            pet.PetClicked += FromPet;
+            pet.PetClicked += PetCat;
             pet.MenuRequested += OpenMenu;
             pet.PositionChangedByUser += delegate
             {
@@ -276,8 +276,8 @@ namespace NurungjiDesk
             tray = new NotifyIcon { Icon = CatArt.Icon, ContextMenuStrip = menu };
             RefreshTrayText();
             tray.Visible = true;
-            tray.MouseClick += delegate(object sender, MouseEventArgs e) { if (e.Button == MouseButtons.Left) FromPet(); };
-            tray.BalloonTipClicked += delegate { FromPet(); };
+            tray.MouseClick += delegate(object sender, MouseEventArgs e) { if (e.Button == MouseButtons.Left && !busy) OpenMenu(); };
+            tray.BalloonTipClicked += delegate { if (schedule.Pending) Queue(PetAction.Invite); };
             if (settings.ShowPet) pet.Show();
             if (first) Save();
             timer.Interval = settings.ShowPet ? 125 : 1000;
@@ -312,7 +312,7 @@ namespace NurungjiDesk
             duel = Add("친구와 기록 대결", delegate { Queue(PetAction.Duel); });
             menu.Items.Add(new ToolStripSeparator());
             snooze = Add("5분 뒤에 알려 주기", Snooze);
-            pause = Add("알림 잠시 멈추기", TogglePause);
+            pause = Add("휴식 알림 끄기", TogglePause);
             workRest = Add("50분 업무 · 10분 휴식", ToggleWorkRest);
             interval = Add("알림 간격 설정…", delegate { Queue(PetAction.Interval); });
             menu.Items.Add(new ToolStripSeparator());
@@ -357,8 +357,8 @@ namespace NurungjiDesk
 
         private void RefreshTrayText()
         {
-            tray.Text = settings.Paused ? UiLang.T("누룽지 · 알림 멈춤")
-                      : schedule.Pending ? UiLang.T("누룽지 · 눌러서 쉬는 시간 열기")
+            tray.Text = settings.Paused ? UiLang.T("누룽지 · 휴식 알림 꺼짐")
+                      : schedule.Pending ? UiLang.T("누룽지 · 쉬는 시간이 왔어요")
                       : settings.SnoozeUntilUtc > DateTime.UtcNow ? UiLang.T("누룽지 · 알림 미루는 중")
                       : UiLang.T("누룽지 · 쉬는 시간");
         }
@@ -375,17 +375,17 @@ namespace NurungjiDesk
                 choice.Checked = code == settings.Language;
                 if (code == "auto") choice.Text = UiLang.T("Windows 표시 언어 사용");
             }
-            string when = settings.Paused ? UiLang.T("알림 멈춤") : schedule.Pending ? UiLang.T("쉬는 시간") :
+            string when = settings.Paused ? UiLang.T("휴식 알림 꺼짐") : schedule.Pending ? UiLang.T("쉬는 시간") :
                           UiLang.F("다음 {0}", schedule.DueUtc.ToLocalTime().ToString("HH:mm"));
             info.Text = UiLang.F("간식 {0}개  ·  {1}", settings.Treats, when);
             invite.Visible = schedule.Pending;
             invite.Enabled = game.Enabled = hunt.Enabled = stretch.Enabled = paw.Enabled = interval.Enabled = !busy;
-            workRest.Enabled = !busy; workRest.Checked = settings.WorkRestMode;
+            workRest.Enabled = !busy; workRest.Checked = settings.WorkRestMode && !settings.Paused;
             guestLink.Enabled = duel.Enabled = resetPosition.Enabled = !busy;
             feed.Enabled = !busy && settings.Treats > 0;
             snooze.Enabled = !busy && !settings.Paused;
             pause.Enabled = !busy;
-            pause.Text = settings.Paused ? UiLang.T("알림 다시 시작") : UiLang.T("알림 잠시 멈추기");
+            pause.Text = settings.Paused ? UiLang.T("휴식 알림 켜기") : UiLang.T("휴식 알림 끄기");
             interval.Text = settings.WorkRestMode ? UiLang.F("일반 모드로 전환 · 간격 설정… ({0}분)", settings.IntervalMinutes)
                                                  : UiLang.F("알림 간격 설정… ({0}분)", settings.IntervalMinutes);
             if (!settings.Paused && settings.SnoozeUntilUtc > now) snooze.Text = UiLang.T("5분 더 미루기");
@@ -410,11 +410,11 @@ namespace NurungjiDesk
         {
             if (!closing) menu.Show(Cursor.Position);
         }
-        private void FromPet()
+        private void PetCat()
         {
             if (closing || busy) return;
-            if (schedule.Pending) Queue(PetAction.Invite);
-            else OpenMenu();
+            Hint("happy", "", 3);
+            Tick();
         }
 
         private void Hint(string pose, string text, int seconds)
@@ -434,7 +434,7 @@ namespace NurungjiDesk
             DateTime now = DateTime.UtcNow;
             if (schedule.Poll(now, settings.Paused, busy))
             {
-                Notice(UiLang.T("누룽지의 쉬는 시간"), UiLang.T("고양이나 알림을 눌러 잠깐 놀거나 스트레칭할 수 있어요."));
+                Notice(UiLang.T("누룽지의 쉬는 시간"), UiLang.T("이 알림을 누르거나 고양이를 우클릭해 쉬는 시간을 열어 보세요."));
                 RefreshTrayText();
             }
             if ((now - lastPositionCheck).TotalSeconds >= 2 || now < lastPositionCheck)
@@ -461,8 +461,15 @@ namespace NurungjiDesk
         private void ToggleWorkRest()
         {
             if (busy || closing) return;
-            settings.WorkRestMode = !settings.WorkRestMode;
-            schedule.ChangeMode(DateTime.UtcNow, settings);
+            bool wasPaused = settings.Paused;
+            settings.WorkRestMode = wasPaused || !settings.WorkRestMode;
+            settings.Paused = false;
+            if (wasPaused) ResetSchedule();
+            else
+            {
+                schedule.ChangeMode(DateTime.UtcNow, settings);
+                RefreshTrayText();
+            }
             Save();
             transientUntil = DateTime.MinValue;
             Tick();
@@ -557,6 +564,7 @@ namespace NurungjiDesk
                     restart = chosen.HasValue;
                     if (chosen.HasValue)
                     {
+                        settings.Paused = false;
                         settings.IntervalMinutes = chosen.Value;
                         settings.WorkRestMode = false;
                         Save();
@@ -750,7 +758,7 @@ namespace NurungjiDesk
         {
             using (Form form = Card(UiLang.T("알림 간격 설정"), 148))
             {
-                Text(form, workRest ? UiLang.T("저장하면 일반 알림 모드로 전환합니다. 간격은 1~240분입니다.") : UiLang.T("몇 분마다 누룽지가 찾아올까요? (1~240분)"), 4, 42);
+                Text(form, workRest ? UiLang.T("저장하면 50/10 모드 대신 정한 간격으로 휴식 알림을 켭니다. (1~240분)") : UiLang.T("저장하면 정한 간격으로 휴식 알림을 켭니다. (1~240분)"), 4, 42);
                 NumericUpDown field = new NumericUpDown
                 {
                     AccessibleName = UiLang.T("알림 간격(분)"), Minimum = 1, Maximum = 240, Value = current,

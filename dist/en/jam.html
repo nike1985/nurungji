@@ -1,0 +1,28 @@
+<!doctype html><html lang="en" data-page="jam"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11142b">
+<meta property="og:title" content="Midnight Ramen · One-Line Game Jam"><meta property="og:description" content="One prompt, two games. Cook a bowl of ramen while Nurungji naps, then share the challenge with a friend."><meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/social.jpg"><meta name="description" content="Two mini-games from one prompt. Sneak a bowl of ramen past Nurungji, or make your own game jam to share.">
+<title>Midnight Ramen · One-Line Game Jam</title><link rel="icon" href="../art/icon.png"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../language.css"><style>.topin{flex-wrap:wrap;gap:2px 10px}.topin nav{flex-wrap:wrap;margin-inline-start:auto}html:lang(ja) body{word-break:normal;line-break:strict}</style><script defer src="../language.js"></script></head><body>
+<header class="top"><div class="wide topin"><a class="brand" href="jam.html" aria-label="One-Line Game Jam home"><img src="../art/icon.png" width="36" height="36" alt="">One-Line Game Jam</a><nav><button id="make" class="plain">Make a jam</button><button id="sound" class="plain" aria-pressed="false">Sound off</button><select data-languages aria-label="Display language"><option value="ko" lang="ko">한국어</option><option selected value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select></nav></div></header>
+<main class="wide" id="main">
+<section id="lobby">
+<div class="poster"><img class="keyart" src="../art/midnight-kitchen.webp" alt="Nurungji, a calico in a teal scarf, peers at a steaming pot of ramen." fetchpriority="high"><div class="shade"></div>
+<div class="postertext"><p class="eyebrow"><span class="moon">☾</span> Tonight’s game jam</p><h1 id="jamtitle">Midnight<br><em>Ramen</em></h1><p id="intro">One prompt, two games.<br>Cook a bowl before Nurungji catches you.</p><div class="buttons"><button id="quick" class="butter">Play now</button><button id="share" class="glass">Share link</button></div></div>
+<button class="pet" id="pet" aria-label="Pet Nurungji">Pet Nurungji</button><span class="speech" id="speech" role="status" hidden></span></div>
+<a class="desk-banner" href="desktop.html"><span>Nurungji on your desktop</span><small>Get the Windows desktop cat</small></a>
+<div class="sectionhead"><h2>Which game first?</h2><span>About 20 seconds each</span></div>
+<div class="decks">
+<button class="deck leafy" data-game="stealth"><span class="deckicon" aria-hidden="true">♨</span><span class="decktext"><small>Stealth</small><strong id="title-a">Simmer on the Sly</strong><span>Hold to cook. Let go when the cat’s ears perk up.</span></span><span class="playicon" aria-hidden="true">▶</span></button>
+<button class="deck rosy" data-game="rhythm"><span class="deckicon" aria-hidden="true">♫</span><span class="decktext"><small>Rhythm</small><strong id="title-b">Pot-Lid Beat</strong><span>Tap when the moving lid hits the line.</span></span><span class="playicon" aria-hidden="true">▶</span></button>
+</div>
+<section id="vote-box" class="vote" aria-labelledby="votetitle"><div><h2 id="votetitle">Which would you play again?</h2><p id="vote-note"></p><div id="reveal" aria-live="polite" hidden></div></div><div class="buttons"><button id="vote-a">Stealth</button><button id="vote-b">Rhythm</button></div></section>
+</section>
+<section id="arena" hidden><div class="gamenav"><button id="back" class="plain">Back to games</button><h1 id="active-title"></h1><span id="gametype"></span></div><div id="stage"></div><div id="end" hidden></div></section>
+<footer><a href="guest.html">Send a nap note to a friend</a><a href="desktop.html">Desktop Nurungji for Windows</a><a href="../nurungji-source.zip" download>Download source</a></footer></main>
+<dialog id="maker"><form method="dialog" class="dialog-head"><h2>Make a jam</h2><button aria-label="Close">Close</button></form>
+<p>Give the two games your own theme, titles and lines for Nurungji. The share link holds your jam.</p>
+<form id="custom"><label>One-line prompt<input id="prompt" maxlength="120" required></label><label>Stealth game title<input id="aname" maxlength="30" required></label><label>Stealth game line<input id="aline" maxlength="80" required></label><label>Rhythm game title<input id="bname" maxlength="30" required></label><label>Rhythm game line<input id="bline" maxlength="80" required></label><button class="butter" type="submit">Play this jam</button></form>
+<details><summary>Write a jam with two AI models</summary><p>Run <code>tools/create_jam.py</code> from the source download with a prompt and two model names. Each model writes a title and a line for one of the games. The script builds a playable link with the same stealth and rhythm rules. It works with Ollama and OpenAI-compatible endpoints.</p><a href="../nurungji-source.zip" download>Get the source and instructions</a></details></dialog>
+<dialog id="link-dialog"><form method="dialog" class="dialog-head"><h2>Send to a friend</h2><button>Close</button></form><p>Copy the link to share the same theme and difficulty.</p><input aria-label="Share link" id="link-value" readonly></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="../cat.js" defer></script><script src="stealth.js" defer></script><script src="rhythm.js" defer></script><script src="postcard.js" defer></script><script src="app.js" defer></script>
+</body></html>

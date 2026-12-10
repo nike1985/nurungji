@@ -15,10 +15,12 @@ def render(page, locale, column):
     source = source.replace('<html lang="ko"', f'<html lang="{locale}"')
     for row in sorted(ROWS, key=lambda r: len(r[0]), reverse=True):
         source = source.replace(row[0], row[column])
-    source = re.sub(r'((?:href|src)=")(art/|[^"/]+\.(?:js|css|zip|sha256|mp4)")', r'\1../\2', source)
+    source = re.sub(r'((?:href|src|poster)=")(art/|[^"/]+\.(?:js|css|zip|sha256|mp4)")', r'\1../\2', source)
     source = source.replace('href="./"', 'href="index.html"')
     source = source.replace(f'<option lang="{locale}" value="{locale}">',
                             f'<option lang="{locale}" value="{locale}" selected>')
+    if page == "desktop":
+        source = source.replace("desktop/%EC%82%AC%EC%9A%A9%EB%B2%95.txt", f"desktop/Quickstart.{locale}.txt")
     # Each edition has its own search and social metadata. The separate share-url
     # and hreflang links are identical across all editions.
     neutral = SITE + ("/desktop.html" if page == "desktop" else f"/{page}")
@@ -40,3 +42,10 @@ if __name__ == "__main__":
     for page in ("guest", "desktop", "duel"):
         for index, locale in enumerate(("en", "ja"), start=1):
             render(page, locale, index)
+
+    # Root URLs show the desktop download immediately. Old game-jam shares
+    # keep their complete query and hash when they move to the dedicated jam page.
+    jam_redirect = "<script>if(location.hash.startsWith('#jam='))location.replace('jam.html'+location.search+location.hash)</script>"
+    for directory in (DIST, DIST / "en", DIST / "ja"):
+        desktop = (directory / "desktop.html").read_text(encoding="utf-8")
+        (directory / "index.html").write_text(desktop.replace("<head>", "<head>" + jam_redirect, 1), encoding="utf-8")

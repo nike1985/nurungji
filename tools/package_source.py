@@ -30,6 +30,10 @@ SOURCE_FILES = (
     "desktop/art-tools/duel-card.cjs",
     "tests/test_languages.cjs",
     "dist/index.html",
+    "dist/jam.html",
+    "media/nurungji-desktop.gif",
+    "dist/nurungji-desktop.mp4",
+    "dist/art/nurungji-desktop.png",
     "dist/style.css",
     "dist/app.js",
     "dist/cat.js",
@@ -78,6 +82,7 @@ SOURCE_FILES = (
     "desktop/art-tools/package-lock.json",
     "desktop/art-tools/generate.cjs",
     "desktop/tests/ResidentStateTests.cs",
+    "desktop/tests/PetInteractionTests.cs",
     "desktop/tests/HuntRulesTests.cs",
     "desktop/tests/ActivityFlowTests.cs",
     "tests/test_create_jam.py",
@@ -86,7 +91,7 @@ SOURCE_FILES = (
 ) + tuple(
     f"dist/{locale}/{name}"
     for locale in ("en", "ja")
-    for name in ("index.html", "desktop.html", "guest.html", "duel.html",
+    for name in ("index.html", "jam.html", "desktop.html", "guest.html", "duel.html",
                  "app.js", "postcard.js", "rhythm.js", "stealth.js")
 )
 

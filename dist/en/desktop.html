@@ -13,25 +13,74 @@
   <link rel="alternate" hreflang="x-default" href="https://nurungji-midnight.sean53.chatgpt.site/desktop.html">
   <meta name="theme-color" content="#fbf6e9">
   <title>Nurungji • A Windows desktop cat</title>
-  <meta name="description" content="A calico kitten who naps in the corner of your screen and invites you to play at break time. Download for Windows 10 or 11.">
+  <meta name="description" content="A little calico cat who tucks her paws into the corner of your screen. Download Nurungji for Windows 10 or 11.">
   <meta property="og:title" content="Nurungji on your desk">
-  <meta property="og:description" content="“Time for a break, human.” Meet the little calico who lives on your desktop.">
-  <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/social.jpg">
+  <meta property="og:description" content="A little desktop cat who stays with you while you write and switch windows.">
+  <meta property="og:image" content="https://nurungji-midnight.sean53.chatgpt.site/art/nurungji-desktop.png">
   <link rel="icon" href="../art/icon.png"><link rel="stylesheet" href="../desktop.css">
   <script defer src="../language.js"></script><script defer src="../cat.js"></script><script defer src="../desk-preview.js"></script>
 <link rel="stylesheet" href="../language.css">
 </head>
 <body>
-  <header><div class="shell nav"><a class="wordmark" href="desktop.html"><img src="../art/icon.png" alt="" width="36" height="36">Nurungji on your desk</a><nav class="desk-nav"><a class="game-link" href="guest.html">Send a kitten to a friend</a><a class="game-link" href="index.html">Game jam</a><select data-languages aria-label="Display language"><option lang="ko" value="ko">한국어</option><option lang="en" value="en" selected>English</option><option lang="ja" value="ja">日本語</option></select></nav></div></header>
+  <header>
+    <div class="shell nav">
+      <a class="wordmark" href="desktop.html"><img src="../art/icon.png" alt="" width="36" height="36">Nurungji on your desk</a>
+      <nav class="desk-nav">
+        <a href="#setup">Getting started</a>
+        <select data-languages aria-label="Display language"><option lang="ko" value="ko">한국어</option><option lang="en" value="en" selected>English</option><option lang="ja" value="ja">日本語</option></select>
+      </nav>
+    </div>
+  </header>
   <main class="shell">
-    <section class="feature">
+    <section class="feature" aria-labelledby="desktop-title">
       <div class="intro">
-        <p class="eyebrow"><i></i>A desktop cat for Windows</p>
-        <h1>A little loaf<br> called <em>Nurungji.</em></h1>
-        <p class="lead">While you work, Nurungji tucks in her paws and dozes. At break time she helps you catch fireflies on your screen.</p>
-        <a class="download" href="../nurungji-windows-0.4.0.zip" download>Download for Windows <span aria-hidden="true">↓</span></a>
-        <p class="caption">Windows 10 · 11 &nbsp; / &nbsp; Version 0.4.0 · ZIP</p>
-        <p><a href="duel.html">Challenge a friend to a firefly duel</a></p>
+        <p class="eyebrow">A desktop cat for Windows</p>
+        <h1 id="desktop-title">A little loaf<br> called <em>Nurungji.</em></h1>
+        <p class="lead">While you write or switch between windows, Nurungji stays curled up in the bottom-right corner of your screen.</p>
+        <a class="download" id="download" href="../nurungji-windows-0.4.1.zip" download>Download for Windows <span aria-hidden="true">↓</span></a>
+        <p class="caption">Windows 10 · 11 &nbsp; / &nbsp; Version 0.4.1 · ZIP</p>
+      </div>
+      <figure id="desktop-preview">
+        <div class="film">
+          <video controls playsinline preload="metadata" width="960" height="540" poster="../art/nurungji-desktop.png" src="../nurungji-desktop.mp4" aria-label="Nurungji staying in the corner while another window is in use">
+            <a href="../nurungji-desktop.mp4">Open the desktop video</a>
+          </video>
+          <button class="film-play" type="button" hidden><span><i aria-hidden="true">▶</i> Play video</span></button>
+        </div>
+        <figcaption>Desktop app running under Mono · silent video</figcaption>
+      </figure>
+    </section>
+    <section id="setup" class="guide" aria-label="Living with Nurungji">
+      <article>
+        <h2>Bring her home</h2>
+        <p>Unzip the download and run <code>Nurungji.exe</code>. Drag the cat to your favorite spot. She’ll be there next time.</p>
+      </article>
+      <article>
+        <h2>Start at sign-in and quit</h2>
+        <p>Right-click the cat or her tray icon and turn on “Start when I sign in to Windows” to have her join you at sign-in. Choose “Exit” from the same menu whenever you want to close the app.</p>
+      </article>
+      <article>
+        <h2>Break reminders</h2>
+        <p>Reminders are off on first launch. Choose “Turn on break reminders” when you want them. Set an interval of 1–240 minutes or use 50 minutes of work and a 10-minute break.</p>
+      </article>
+    </section>
+    <section class="help" aria-label="Settings and updates">
+      <article>
+        <h2>Position and updates</h2>
+        <p>Use “Move cat to bottom right” in the tray menu to return Nurungji to her corner. To update, quit the app, unzip the new download into the same folder, and launch it again. Your treats and settings carry over.</p>
+      </article>
+      <article>
+        <h2>Executable and source</h2>
+        <p>This portable, open-source Windows app is unsigned. Your settings and treats stay on this computer.</p>
+        <p class="links"><a href="https://github.com/nike1985/nurungji/blob/main/desktop/Quickstart.en.txt">Windows quick start</a><a href="../nurungji-windows-0.4.1.sha256">ZIP checksum (SHA-256)</a><a href="../nurungji-source.zip" download>Download the MIT source</a><a href="https://github.com/nike1985/nurungji">GitHub repository</a></p>
+      </article>
+    </section>
+    <section class="extra" aria-labelledby="play-heading">
+      <div class="extra-copy">
+        <h2 id="play-heading">Play with Nurungji</h2>
+        <p>Click the firefly when Nurungji corners it. Catch three out of five to earn a treat. Miss the target and you can try again. After a win, stretch with her and take a sip of water.</p>
+        <p class="links"><a href="duel.html">Challenge a friend to a firefly duel</a><a href="guest.html">Send a kitten to a friend</a><a href="jam.html">Game jam</a></p>
+        <details id="demo"><summary>Watch Nurungji catch fireflies (10 seconds)</summary><video controls playsinline preload="none" width="800" aria-label="Silent gameplay showing a missed gold ring and a recovery at the orange ring" src="../nurungji-demo.mp4"></video></details>
       </div>
       <div class="scene">
         <div class="sceneart">
@@ -45,17 +94,6 @@
         </div>
       </div>
     </section>
-    <details id="demo"><summary>Watch Nurungji catch fireflies (10 seconds)</summary>
-      <video controls playsinline preload="none" width="800" aria-label="Silent gameplay showing a missed gold ring and a recovery at the orange ring" src="../nurungji-demo.mp4"></video>
-    </details>
-    <section class="guide" aria-label="Living with Nurungji">
-      <article><h2>Bring her home</h2><p>Unzip the download and run <code>Nurungji.exe</code>. On her first visit she quietly curls up in the bottom-right corner. Drag her anywhere and she’ll remember her spot.</p></article>
-      <article><h2>Set your break interval</h2><p>Breaks start at 30-minute intervals. Right-click the cat to choose 1–240 minutes or switch to 50 minutes of work and a 10-minute break. Games and stretches count toward the break.</p></article>
-      <article><h2>Catch fireflies together</h2><p>Click the firefly when Nurungji corners it. Catch three out of five to earn a treat. Miss the target and you can try again. After a win, stretch with her and take a sip of water.</p></article>
-    </section>
-    <details><summary>Update an earlier version</summary><p>Quit Nurungji from the tray menu, unpack the new ZIP into the same folder, then run <code>Nurungji.exe</code>. Your treats and settings carry over.</p></details>
-    <details><summary>Position, sign-in and quitting</summary><p>Right-click the tray icon to send her back to the bottom-right corner, start her at Windows sign-in, or quit the app. Press Esc during play to end the current game.</p></details>
-    <details><summary>Executable and source</summary><p>This portable, open-source Windows app is unsigned. Your settings and treats stay on this computer.</p><p><a href="../nurungji-windows-0.4.0.sha256">ZIP checksum (SHA-256)</a> · <a href="../nurungji-source.zip" download>Download the MIT source</a> · <a href="https://github.com/nike1985/nurungji">GitHub repository</a></p></details>
   </main>
 </body>
 </html>

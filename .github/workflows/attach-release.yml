@@ -4,19 +4,41 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag with a draft release (for example v0.4.0)
+        description: Existing version tag (a draft release is required to attach files)
         required: true
         type: string
       windows_sha256:
         description: SHA-256 of the locally verified Windows ZIP
         required: true
         type: string
+      smoke_only:
+        description: Run only the Windows package smoke test
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
+  windows-smoke:
+    runs-on: windows-2022
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run the distributed Nurungji EXE on Windows
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          WINDOWS_SHA256: ${{ inputs.windows_sha256 }}
+        run: ./.github/scripts/smoke-windows.ps1 -Tag $env:RELEASE_TAG -ExpectedSha256 $env:WINDOWS_SHA256
+
   attach:
+    needs: windows-smoke
+    if: ${{ !inputs.smoke_only }}
     runs-on: ubuntu-latest
     env:
       RELEASE_TAG: ${{ inputs.tag }}
@@ -44,7 +66,11 @@ jobs:
           printf '%s  %s\n' "$WINDOWS_SHA256" "$zip" > "${zip%.zip}.sha256"
           sha256sum --check "${zip%.zip}.sha256"
           unzip -tq "$zip"
-          cp ../dist/nurungji-demo.mp4 .
+          if [[ -f ../dist/nurungji-desktop.mp4 ]]; then
+            cp ../dist/nurungji-desktop.mp4 .
+          else
+            cp ../dist/nurungji-demo.mp4 .
+          fi
       - name: Attach files to the draft
         env:
           GH_TOKEN: ${{ github.token }}
