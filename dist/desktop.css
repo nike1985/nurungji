@@ -43,10 +43,27 @@ h1 em { font-style: normal; color: #397350; }
 .film-play i { font-size: 10px; font-style: normal; }
 figcaption { margin-top: 7px; }
 .guide, .help { display: grid; gap: clamp(20px, 3vw, 42px); border-top: 1px solid var(--border); padding-block: 25px; }
-.guide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.guide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "intro picture" "actions picture";
+  align-content: start;
+  row-gap: 14px;
+}
+.setup-intro { grid-area: intro; align-self: end; }
+.setup-intro p + p { margin-top: 8px; }
+.menu-actions { grid-area: actions; margin: 0; }
+.menu-actions div { margin: 0 0 13px; padding-inline-start: 12px; border-inline-start: 2px solid #bbc7ac; }
+.menu-actions dt { font-size: 16px; font-weight: 720; line-height: 1.45; }
+.menu-actions dd { margin: 3px 0 0; font-size: 15px; color: var(--muted); }
+.menu-guide { grid-area: picture; justify-self: center; align-self: center; width: min(100%, 32rem); margin: 0; }
+.menu-guide a { display: block; width: fit-content; max-width: 100%; font-size: 14px; }
+.menu-guide img { display: block; max-width: 100%; height: auto; border: 1px solid #c2c4b6; border-radius: 8px; }
+.menu-guide a span { display: inline-block; margin-top: 6px; }
+.menu-guide figcaption { margin-top: 2px; }
+
 .help { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 h2 { margin: 0 0 5px; font-size: 20px; line-height: 1.35; letter-spacing: -.035em; }
-article p, .extra-copy p { margin: 0; color: var(--muted); line-height: 1.68; font-size: 15px; }
+article p, .extra-copy p, .setup-intro p { margin: 0; color: var(--muted); line-height: 1.68; font-size: 15px; }
 article .links, .extra-copy .links { margin-top: 9px; }
 code { font-size: .94em; }
 .extra { display: grid; grid-template-columns: 1.18fr .82fr; gap: 32px; align-items: center; border-top: 1px solid var(--border); padding-block: 28px 42px; }
@@ -68,6 +85,8 @@ code { font-size: .94em; }
   h1 br { display: none; }
   .lead { max-width: 34em; margin-bottom: 15px; }
   .guide, .help { grid-template-columns: 1fr; gap: 18px; padding-block: 20px; }
+  .guide { grid-template-areas: "intro" "picture" "actions"; }
+  .menu-guide { justify-self: start; }
   .extra { grid-template-columns: 1fr; gap: 17px; }
 }
 @media (max-width: 420px) {

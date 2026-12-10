@@ -20,6 +20,7 @@ def render(page, locale, column):
     source = source.replace(f'<option lang="{locale}" value="{locale}">',
                             f'<option lang="{locale}" value="{locale}" selected>')
     if page == "desktop":
+        source = source.replace("art/nurungji-menu-ko.png", f"art/nurungji-menu-{locale}.png")
         source = source.replace("desktop/%EC%82%AC%EC%9A%A9%EB%B2%95.txt", f"desktop/Quickstart.{locale}.txt")
     # Each edition has its own search and social metadata. The separate share-url
     # and hreflang links are identical across all editions.

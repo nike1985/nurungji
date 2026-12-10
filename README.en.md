@@ -10,9 +10,17 @@ Unzip Nurungji and run `Nurungji.exe`. A small cat settles in the lower-right co
 
 ## Make a spot for Nurungji
 
-- **Settle in.** On Windows 10 or 11, extract the whole ZIP to a folder you want to keep. Run `Nurungji.exe`, then drag the cat to a favorite spot. Nurungji remembers where you left it. Left-click the cat to give it a gentle pet.
-- **Start with Windows.** Right-click the cat or its notification-area icon and select **Start when I sign in to Windows** if you'd like company at each sign-in. Use **Exit** in the same menu to close the app.
-- **Choose a language.** Under **Language**, choose English, Korean or Japanese, or follow the Windows display language.
+On Windows 10 or 11, extract the whole ZIP to a folder you want to keep. Run `Nurungji.exe`, then drag the cat to a favorite spot. Nurungji remembers where you left it. Left-click the cat to give it a gentle pet.
+
+**Right-click the cat to open the menu below.** You can also right-click Nurungji’s icon near the clock on the taskbar.
+
+![Nurungji’s right-click menu, with “Start when I sign in to Windows” and “Exit” near the bottom.](dist/art/nurungji-menu-en.png)
+
+*The cat and menu are captured from Nurungji 0.4.1 running on Linux with Mono.*
+
+- Check **Start when I sign in to Windows** to have Nurungji join you at each sign-in. Uncheck it to turn that off.
+- Choose **Exit** to close the running app and remove the cat and its tray icon.
+- Under **Language**, you can choose English, Korean or Japanese, or follow the Windows display language.
 
 Updating from an earlier version? Choose **Exit**, extract the new ZIP to the same folder, then run the new executable. Your saved reminder setting, position, treats and other preferences carry over. They're stored in `%LOCALAPPDATA%\NurungjiDesk\settings.ini`. [Windows quick start](desktop/Quickstart.en.txt)
 

@@ -58,13 +58,19 @@ Windows 화면 오른쪽 아래에서 앞발을 접고 쉬는 작은 삼색고�
 데스크톱 앱 실행 모습 · Mono 환경에서 촬영한 무음 영상	Desktop app running under Mono · silent video	Mono 環境で撮影したデスクトップアプリの動作 · 音声なし
 데스크톱 영상 열기	Open the desktop video	デスクトップの動画を開く
 ZIP을 풀고 <code>Nurungji.exe</code>를 실행하세요. 원하는 자리로 고양이를 끌어 놓으면 다음 실행 때도 거기서 만나요.	Unzip the download and run <code>Nurungji.exe</code>. Drag the cat to your favorite spot. She’ll be there next time.	ZIP を展開して <code>Nurungji.exe</code> を起動します。猫を好きな場所にドラッグすると、次に起動したときもそこで待っています。
-자동 시작과 종료	Start at sign-in and quit	自動起動と終了
-로그인할 때마다 만나려면 고양이나 트레이 아이콘을 우클릭해 ‘Windows 로그인 시 자동 시작’을 켜세요. 같은 메뉴에서 ‘누룽지 종료’를 고르면 언제든 앱을 닫을 수 있어요.	Right-click the cat or her tray icon and turn on “Start when I sign in to Windows” to have her join you at sign-in. Choose “Exit” from the same menu whenever you want to close the app.	サインイン時に会いたいときは、猫かトレイのアイコンを右クリックして「Windows サインイン時に起動」をオンにします。同じメニューの「終了」でいつでもアプリを閉じられます。
-휴식 알림	Break reminders	休憩のお知らせ
-처음에는 알림이 꺼져 있어요. 원할 때 ‘휴식 알림 켜기’를 선택하세요. 1~240분 간격이나 50분 업무·10분 휴식으로 맞출 수 있어요.	Reminders are off on first launch. Choose “Turn on break reminders” when you want them. Set an interval of 1–240 minutes or use 50 minutes of work and a 10-minute break.	初めて起動したとき、お知らせはオフです。必要になったら「休憩のお知らせをオンにする」を選んでください。間隔は1～240分、または50分作業・10分休憩に設定できます。
 설정과 업데이트	Settings and updates	設定と更新
 위치와 업데이트	Position and updates	位置とアップデート
 트레이 메뉴에서 ‘오른쪽 아래로 보내기’를 고르면 누룽지가 원래 자리로 돌아가요. 업데이트할 때는 앱을 종료하고 새 ZIP을 같은 폴더에 풀어 다시 실행하세요. 모은 간식과 설정은 이어집니다.	Use “Move cat to bottom right” in the tray menu to return Nurungji to her corner. To update, quit the app, unzip the new download into the same folder, and launch it again. Your treats and settings carry over.	トレイメニューで「猫を右下に移動」を選ぶと、ヌルンジが元のすみに戻ります。更新するときはアプリを終了し、新しい ZIP を同じフォルダーに展開してもう一度起動します。おやつと設定は引き継がれます。
 누룽지와 놀고 싶을 때	Play with Nurungji	ヌルンジと遊びたいとき
 Windows 사용 설명서	Windows quick start	Windows 版の使い方
 영상 재생	Play video	動画を再生
+고양이나 작업 표시줄의 누룽지 아이콘을 우클릭하면 사진 속 메뉴가 열려요.	Right-click the cat or the Nurungji icon in the notification area to open the menu shown here.	猫かタスクトレイのヌルンジのアイコンを右クリックすると、画像のメニューが開きます。
+누룽지의 우클릭 메뉴. 가운데에 휴식 알림 켜기, 아래쪽에 Windows 로그인 시 자동 시작, 맨 아래에 누룽지 종료가 있습니다.	Nurungji’s menu with “Turn on break reminders” in the middle, “Start when I sign in to Windows” near the bottom, and “Exit” last.	ヌルンジの右クリックメニュー。中央に「休憩のお知らせをオンにする」、下部に「Windows サインイン時に起動」、一番下に「終了」があります。
+메뉴 사진 원본 크기로 보기	Open the full-size menu screenshot	メニュー画像を原寸で開く
+누룽지 0.4.1 · Mono 환경에서 캡처한 실제 메뉴	Nurungji 0.4.1 menu, captured under Mono	ヌルンジ 0.4.1 の実際のメニュー（Mono 環境で撮影）
+휴식 알림 켜기	Turn on break reminders	休憩のお知らせをオンにする
+처음에는 알림이 꺼져 있어요. 메뉴 가운데에서 이 항목을 누르면 켜집니다. 1~240분 간격이나 50분 업무·10분 휴식을 선택할 수 있어요.	Reminders start off. Select this item in the middle of the menu to turn them on. Set an interval of 1–240 minutes or choose 50 minutes of work and a 10-minute break.	最初はお知らせがオフです。メニュー中央のこの項目を選ぶとオンになります。間隔を1～240分に設定するか、50分作業・10分休憩を選べます。
+Windows 로그인 시 자동 시작	Start when I sign in to Windows	Windows サインイン時に起動
+로그인할 때마다 만나고 싶다면 메뉴 아래쪽에서 ‘언어’ 바로 위의 이 항목을 선택하세요. 다시 누르면 자동 시작이 꺼져요.	Find this item just above “Language” near the bottom. Select it to start Nurungji at sign-in. Select it again to turn that off.	サインイン時に起動したいときは、下の方にある「言語」のすぐ上の項目を選んでください。もう一度選ぶと自動起動がオフになります。
+누룽지 종료	Exit	終了
+지금 앱을 닫으려면 메뉴 맨 아래에 있는 이 항목을 누르세요.	Choose the last item in the menu to close the app.	アプリを閉じるときは、メニューの一番下にあるこの項目を選びます。
